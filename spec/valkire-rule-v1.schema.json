@@ -1,0 +1,535 @@
+{
+  "$defs": {
+    "ValkireExternalFixture": {
+      "properties": {
+        "status_code": {
+          "default": 200,
+          "maximum": 599,
+          "minimum": 100,
+          "title": "Status Code",
+          "type": "integer"
+        },
+        "headers": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Headers",
+          "type": "object"
+        },
+        "body_snippet": {
+          "default": "",
+          "title": "Body Snippet",
+          "type": "string"
+        }
+      },
+      "title": "ValkireExternalFixture",
+      "type": "object"
+    },
+    "ValkireExternalProbe": {
+      "properties": {
+        "method": {
+          "default": "GET",
+          "title": "Method",
+          "type": "string"
+        },
+        "path": {
+          "default": "/",
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Path",
+          "type": "string"
+        },
+        "expected_status_codes": {
+          "items": {
+            "type": "integer"
+          },
+          "minItems": 1,
+          "title": "Expected Status Codes",
+          "type": "array"
+        },
+        "required_header_regex": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Required Header Regex",
+          "type": "object"
+        },
+        "required_body_substrings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Required Body Substrings",
+          "type": "array"
+        },
+        "forbidden_body_substrings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Forbidden Body Substrings",
+          "type": "array"
+        }
+      },
+      "title": "ValkireExternalProbe",
+      "type": "object"
+    },
+    "ValkireFixtureSet": {
+      "properties": {
+        "vulnerable_external": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ValkireExternalFixture"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "patched_external": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ValkireExternalFixture"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "vulnerable_whitebox": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ValkireWhiteboxFixture"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "patched_whitebox": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ValkireWhiteboxFixture"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "title": "ValkireFixtureSet",
+      "type": "object"
+    },
+    "ValkireIdentifiers": {
+      "properties": {
+        "bdu_id": {
+          "description": "Основной идентификатор БДУ ФСТЭК (например, BDU:2025-01942).",
+          "title": "Bdu Id",
+          "type": "string"
+        },
+        "cve_ids": {
+          "description": "Связанные идентификаторы CVE (задел).",
+          "items": {
+            "type": "string"
+          },
+          "title": "Cve Ids",
+          "type": "array"
+        },
+        "cisa_kev": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Признак присутствия в CISA KEV (tri-state задел).",
+          "title": "Cisa Kev"
+        },
+        "cwe_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Cwe Ids",
+          "type": "array"
+        },
+        "cpe_patterns": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Cpe Patterns",
+          "type": "array"
+        }
+      },
+      "required": [
+        "bdu_id"
+      ],
+      "title": "ValkireIdentifiers",
+      "type": "object"
+    },
+    "ValkireIntegrity": {
+      "properties": {
+        "sha3_256": {
+          "default": "",
+          "title": "Sha3 256",
+          "type": "string"
+        },
+        "signature_b64": {
+          "default": "",
+          "title": "Signature B64",
+          "type": "string"
+        },
+        "signer_id": {
+          "default": "",
+          "title": "Signer Id",
+          "type": "string"
+        }
+      },
+      "title": "ValkireIntegrity",
+      "type": "object"
+    },
+    "ValkireMeta": {
+      "properties": {
+        "title": {
+          "maxLength": 240,
+          "minLength": 5,
+          "title": "Title",
+          "type": "string"
+        },
+        "vendor": {
+          "maxLength": 120,
+          "minLength": 2,
+          "title": "Vendor",
+          "type": "string"
+        },
+        "product": {
+          "maxLength": 120,
+          "minLength": 2,
+          "title": "Product",
+          "type": "string"
+        },
+        "category": {
+          "default": "web_infrastructure",
+          "maxLength": 80,
+          "title": "Category",
+          "type": "string"
+        },
+        "severity_fstec": {
+          "default": "high",
+          "enum": [
+            "critical",
+            "high",
+            "medium",
+            "low"
+          ],
+          "title": "Severity Fstec",
+          "type": "string"
+        },
+        "has_exploit": {
+          "default": "unknown",
+          "enum": [
+            "true",
+            "false",
+            "unknown"
+          ],
+          "title": "Has Exploit",
+          "type": "string"
+        },
+        "validation_mode": {
+          "$ref": "#/$defs/ValkireValidationMode",
+          "default": "safe_check_and_vex"
+        },
+        "sources": {
+          "description": "Обязательные первоисточники (БДУ ФСТЭК, бюллетень вендора, CVE/KEV).",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Sources",
+          "type": "array"
+        },
+        "author": {
+          "default": "valkire-rules-factory",
+          "maxLength": 120,
+          "title": "Author",
+          "type": "string"
+        },
+        "notes": {
+          "default": "",
+          "maxLength": 1000,
+          "title": "Notes",
+          "type": "string"
+        }
+      },
+      "required": [
+        "title",
+        "vendor",
+        "product",
+        "sources"
+      ],
+      "title": "ValkireMeta",
+      "type": "object"
+    },
+    "ValkireRetest2MR": {
+      "properties": {
+        "closure_criteria": {
+          "maxLength": 500,
+          "minLength": 10,
+          "title": "Closure Criteria",
+          "type": "string"
+        },
+        "require_proof_of_closure": {
+          "default": true,
+          "title": "Require Proof Of Closure",
+          "type": "boolean"
+        },
+        "recommended_remediation": {
+          "maxLength": 500,
+          "minLength": 10,
+          "title": "Recommended Remediation",
+          "type": "string"
+        }
+      },
+      "required": [
+        "closure_criteria",
+        "recommended_remediation"
+      ],
+      "title": "ValkireRetest2MR",
+      "type": "object"
+    },
+    "ValkireSafetyContract": {
+      "properties": {
+        "non_destructive": {
+          "const": true,
+          "default": true,
+          "title": "Non Destructive",
+          "type": "boolean"
+        },
+        "allowed_methods": {
+          "items": {
+            "enum": [
+              "GET",
+              "HEAD",
+              "OPTIONS"
+            ],
+            "type": "string"
+          },
+          "title": "Allowed Methods",
+          "type": "array"
+        },
+        "max_requests": {
+          "default": 1,
+          "maximum": 3,
+          "minimum": 1,
+          "title": "Max Requests",
+          "type": "integer"
+        },
+        "forbid_body_payload": {
+          "const": true,
+          "default": true,
+          "title": "Forbid Body Payload",
+          "type": "boolean"
+        },
+        "waf_bypass_forbidden": {
+          "const": true,
+          "default": true,
+          "title": "Waf Bypass Forbidden",
+          "type": "boolean"
+        },
+        "rate_limit_rps": {
+          "default": 2.0,
+          "exclusiveMinimum": 0.0,
+          "maximum": 5.0,
+          "title": "Rate Limit Rps",
+          "type": "number"
+        }
+      },
+      "title": "ValkireSafetyContract",
+      "type": "object"
+    },
+    "ValkireValidationMode": {
+      "enum": [
+        "safe_check_and_vex",
+        "safe_check_only",
+        "whitebox_vex_only",
+        "manual_review_only"
+      ],
+      "title": "ValkireValidationMode",
+      "type": "string"
+    },
+    "ValkireWhiteboxFixture": {
+      "properties": {
+        "package_name": {
+          "title": "Package Name",
+          "type": "string"
+        },
+        "installed_version": {
+          "title": "Installed Version",
+          "type": "string"
+        },
+        "enabled_modules": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Enabled Modules",
+          "type": "array"
+        },
+        "config_flags": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Config Flags",
+          "type": "object"
+        }
+      },
+      "required": [
+        "package_name",
+        "installed_version"
+      ],
+      "title": "ValkireWhiteboxFixture",
+      "type": "object"
+    },
+    "ValkireWhiteboxVEX": {
+      "properties": {
+        "package_name": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Package Name",
+          "type": "string"
+        },
+        "fixed_versions": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Fixed Versions",
+          "type": "array"
+        },
+        "backport_versions": {
+          "additionalProperties": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "description": "Исправленные бэкпорт-версии по дистрибутивам (astra, redos, altlinux, debian, rhel).",
+          "title": "Backport Versions",
+          "type": "object"
+        },
+        "required_module": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Required Module"
+        },
+        "mitigating_controls": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Mitigating Controls",
+          "type": "array"
+        }
+      },
+      "required": [
+        "package_name",
+        "fixed_versions"
+      ],
+      "title": "ValkireWhiteboxVEX",
+      "type": "object"
+    }
+  },
+  "description": "Canonical VALKIRE Format v1 rule document (`.valkire.json`).",
+  "properties": {
+    "schema_version": {
+      "const": "valkire.rule.v1",
+      "default": "valkire.rule.v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "rule_id": {
+      "pattern": "^VLK-[A-Z0-9-]{4,48}$",
+      "title": "Rule Id",
+      "type": "string"
+    },
+    "identifiers": {
+      "$ref": "#/$defs/ValkireIdentifiers"
+    },
+    "meta": {
+      "$ref": "#/$defs/ValkireMeta"
+    },
+    "safety": {
+      "$ref": "#/$defs/ValkireSafetyContract"
+    },
+    "external_probe": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ValkireExternalProbe"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "whitebox_vex": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ValkireWhiteboxVEX"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "retest_2mr": {
+      "$ref": "#/$defs/ValkireRetest2MR"
+    },
+    "fixtures": {
+      "$ref": "#/$defs/ValkireFixtureSet"
+    },
+    "integrity": {
+      "$ref": "#/$defs/ValkireIntegrity"
+    },
+    "provenance": {
+      "type": "object",
+      "description": "Optional machine-verifiable provenance of version ranges (e.g. cvelistV5, osv_dev, nvd_cpe_v2, rf_oval).",
+      "properties": {
+        "evidence_source": {
+          "type": "string"
+        },
+        "dump_date": {
+          "type": "string"
+        },
+        "source_reference": {
+          "type": "string"
+        },
+        "range_kind": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "required": [
+    "rule_id",
+    "identifiers",
+    "meta",
+    "retest_2mr",
+    "fixtures"
+  ],
+  "title": "ValkireRule",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://socsystem.ru/schemas/valkire.rule.v1.schema.json"
+}

@@ -1,0 +1,9 @@
+VALKIRE Standard v1 (valkire.rule.v1)
+Copyright 2026 VALKIRE Standard Maintainers
+
+This product includes the open specification, reference JSON Schema,
+validation linter, and sample BDU FSTEC rules developed by SOCSystem
+(State Registration Certificate of Computer Program SOCSystem Platform).
+
+Trademarks "SOCSystem", "VALKIRE", and "VALKIRE Verified RulePack" are
+governed by TRADEMARKS.md and are not granted under Apache License 2.0.

@@ -1,0 +1,92 @@
+{
+  "schema_version": "valkire.rule.v1",
+  "rule_id": "VLK-BDU-2024-00750",
+  "identifiers": {
+    "bdu_id": "BDU:2024-00750",
+    "cve_ids": [
+      "CVE-2024-23897"
+    ],
+    "cisa_kev": true,
+    "cwe_ids": [
+      "CWE-22"
+    ],
+    "cpe_patterns": [
+      "cpe:2.3:a:jenkins:jenkins:*:*:*:*:*:*:*:*"
+    ]
+  },
+  "meta": {
+    "title": "Jenkins CLI (args4j) — чтение произвольных файлов и RCE (CVSS 9.8, CISA KEV Ransomware)",
+    "vendor": "Jenkins / CD Foundation",
+    "product": "jenkins",
+    "category": "ci_cd",
+    "severity_fstec": "critical",
+    "has_exploit": "true",
+    "validation_mode": "safe_check_and_vex",
+    "sources": [
+      "https://service.securitm.ru/vm/vulnerability/fstec/show/BDU:2024-00750",
+      "https://db.gcve.eu/cve/CVE-2024-23897"
+    ],
+    "notes": "Неразрушающий HEAD-запрос проверяет заголовок X-Jenkins без обращения к CLI-парсеру @file; White-box VEX учитывает обновления РЕД ОС 7.3 и LTS 2.426.3+."
+  },
+  "external_probe": {
+    "method": "HEAD",
+    "path": "/",
+    "expected_status_codes": [
+      200,
+      403
+    ],
+    "required_header_regex": {
+      "X-Jenkins": "^2\\.(426\\.[0-2]|44[01])"
+    },
+    "required_body_substrings": [],
+    "forbidden_body_substrings": []
+  },
+  "whitebox_vex": {
+    "package_name": "jenkins",
+    "fixed_versions": [
+      "2.426.3",
+      "2.442"
+    ],
+    "backport_versions": {
+      "redos": [
+        "2.426.3-1.redos73"
+      ]
+    },
+    "required_module": null,
+    "mitigating_controls": [
+      "cli_disabled"
+    ]
+  },
+  "retest_2mr": {
+    "closure_criteria": "Jenkins обновлён до 2.442 / LTS 2.426.3+ (или пакета РЕД ОС 7.3) либо встроенный CLI полностью отключён.",
+    "recommended_remediation": "Обновить Jenkins до 2.442 / LTS 2.426.3+ по бюллетеню SECURITY-3314 или отключить доступ к CLI."
+  },
+  "fixtures": {
+    "vulnerable_external": {
+      "status_code": 403,
+      "headers": {
+        "X-Jenkins": "2.441"
+      },
+      "body_snippet": ""
+    },
+    "patched_external": {
+      "status_code": 403,
+      "headers": {
+        "X-Jenkins": "2.442"
+      },
+      "body_snippet": ""
+    },
+    "vulnerable_whitebox": {
+      "package_name": "jenkins",
+      "installed_version": "2.441",
+      "enabled_modules": [],
+      "config_flags": {}
+    },
+    "patched_whitebox": {
+      "package_name": "jenkins",
+      "installed_version": "2.426.3-1.redos73",
+      "enabled_modules": [],
+      "config_flags": {}
+    }
+  }
+}

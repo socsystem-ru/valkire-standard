@@ -1,0 +1,71 @@
+{
+  "schema_version": "valkire.rule.v1",
+  "rule_id": "VLK-BDU-2024-08612",
+  "identifiers": {
+    "bdu_id": "BDU:2024-08612",
+    "cve_ids": [
+      "CVE-2024-34882"
+    ],
+    "cisa_kev": false,
+    "cwe_ids": [
+      "CWE-522"
+    ],
+    "cpe_patterns": [
+      "cpe:2.3:a:1c-bitrix:bitrix_site_manager:*:*:*:*:*:*:*:*"
+    ]
+  },
+  "meta": {
+    "title": "1С-Битрикс: Управление сайтом (до 24.300) — утечка учётных данных SMTP",
+    "vendor": "ООО «1С-Битрикс»",
+    "product": "bitrix_site_manager",
+    "category": "cms",
+    "severity_fstec": "high",
+    "has_exploit": "true",
+    "validation_mode": "safe_check_only",
+    "sources": [
+      "https://db.gcve.eu/vuln/cve-2024-34882"
+    ],
+    "notes": "Российский продукт из Единого реестра ПО № 35. Неразрушающий GET-запрос проверяет наличие заголовков и устаревшей ветки CMS (< 24.300)."
+  },
+  "external_probe": {
+    "method": "GET",
+    "path": "/bitrix/admin/",
+    "expected_status_codes": [
+      200,
+      302
+    ],
+    "required_header_regex": {
+      "X-Powered-CMS": "Bitrix Site Manager",
+      "X-Bitrix-Version": "^(22\\.|23\\.|24\\.[0-2])"
+    },
+    "required_body_substrings": [
+      "bitrix"
+    ],
+    "forbidden_body_substrings": [
+      "24.300"
+    ]
+  },
+  "whitebox_vex": null,
+  "retest_2mr": {
+    "closure_criteria": "Версия 1С-Битрикс: Управление сайтом обновлена до 24.300 или выше, доступ к /bitrix/admin/ ограничен по IP.",
+    "recommended_remediation": "Установить официальное обновление 1С-Битрикс до версии 24.300+ и сменить учётные данные SMTP."
+  },
+  "fixtures": {
+    "vulnerable_external": {
+      "status_code": 200,
+      "headers": {
+        "X-Powered-CMS": "Bitrix Site Manager",
+        "X-Bitrix-Version": "23.300.100"
+      },
+      "body_snippet": "<html><head><link href='/bitrix/js/main/core.css'/></head></html>"
+    },
+    "patched_external": {
+      "status_code": 200,
+      "headers": {
+        "X-Powered-CMS": "Bitrix Site Manager",
+        "X-Bitrix-Version": "24.300.0"
+      },
+      "body_snippet": "<html><meta name='bitrix' content='24.300'/></html>"
+    }
+  }
+}

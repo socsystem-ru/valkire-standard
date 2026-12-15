@@ -1,0 +1,70 @@
+{
+  "schema_version": "valkire.rule.v1",
+  "rule_id": "VLK-BDU-2024-01125",
+  "identifiers": {
+    "bdu_id": "BDU:2024-01125",
+    "cve_ids": [
+      "CVE-2024-21762"
+    ],
+    "cisa_kev": true,
+    "cwe_ids": [
+      "CWE-787"
+    ],
+    "cpe_patterns": [
+      "cpe:2.3:o:fortinet:fortios:*:*:*:*:*:*:*:*"
+    ]
+  },
+  "meta": {
+    "title": "Fortinet FortiOS SSL VPN (sslvpnd) — запись за границы буфера (критический RCE)",
+    "vendor": "Fortinet",
+    "product": "fortios_ssl_vpn",
+    "category": "vpn_gateway",
+    "severity_fstec": "critical",
+    "has_exploit": "true",
+    "validation_mode": "safe_check_only",
+    "sources": [
+      "https://bdu.fstec.ru/vul/2024-01125",
+      "https://www.fortiguard.com/psirt/FG-IR-24-015"
+    ],
+    "notes": "Неразрушающая проверка доступности портала SSL VPN и незащищённой ветки FortiOS (без отправки переполняющего буфер запроса)."
+  },
+  "external_probe": {
+    "method": "GET",
+    "path": "/remote/login",
+    "expected_status_codes": [
+      200,
+      302
+    ],
+    "required_header_regex": {
+      "Server": "xxxxxxxx-xxxxx|FortiOS/(7\\.4\\.[0-2]|7\\.2\\.[0-6]|7\\.0\\.([0-9]|1[0-3]))"
+    },
+    "required_body_substrings": [
+      "fgt_lang"
+    ],
+    "forbidden_body_substrings": [
+      "FortiOS 7.4.3",
+      "FortiOS 7.2.7"
+    ]
+  },
+  "whitebox_vex": null,
+  "retest_2mr": {
+    "closure_criteria": "FortiOS обновлён до 7.4.3+ / 7.2.7+ / 7.0.14+ / 6.4.15+ либо служба sslvpnd отключена на внешнем интерфейсе.",
+    "recommended_remediation": "Установить обновление FortiOS согласно бюллетеню FG-IR-24-015 или отключить службу sslvpnd (компенсирующая мера БДУ ФСТЭК)."
+  },
+  "fixtures": {
+    "vulnerable_external": {
+      "status_code": 200,
+      "headers": {
+        "Server": "FortiOS/7.4.2"
+      },
+      "body_snippet": "<html><title>SSL VPN</title><script>var fgt_lang='ru';</script></html>"
+    },
+    "patched_external": {
+      "status_code": 200,
+      "headers": {
+        "Server": "FortiOS/7.4.3"
+      },
+      "body_snippet": "<html><title>SSL VPN</title><meta content='FortiOS 7.4.3'/></html>"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+# Core specification, safety contract, and legal files require maintainer review
+/spec/                  @socsystem-ru/maintainers
+/tools/                 @socsystem-ru/maintainers
+/LICENSE*               @socsystem-ru/maintainers
+/TRADEMARKS.md          @socsystem-ru/maintainers
+/NOTICE                 @socsystem-ru/maintainers
+/GOVERNANCE.md          @socsystem-ru/maintainers
+/.github/workflows/     @socsystem-ru/maintainers

@@ -1,0 +1,95 @@
+{
+  "schema_version": "valkire.rule.v1",
+  "rule_id": "VLK-BDU-2023-06364",
+  "identifiers": {
+    "bdu_id": "BDU:2023-06364",
+    "cve_ids": [
+      "CVE-2023-22515"
+    ],
+    "cisa_kev": true,
+    "cwe_ids": [
+      "CWE-284"
+    ],
+    "cpe_patterns": [
+      "cpe:2.3:a:atlassian:confluence_server:*:*:*:*:*:*:*:*",
+      "cpe:2.3:a:atlassian:confluence_data_center:*:*:*:*:*:*:*:*"
+    ]
+  },
+  "meta": {
+    "title": "Atlassian Confluence Server/DC — обход контроля доступа и создание администратора (CVSS 10.0)",
+    "vendor": "Atlassian",
+    "product": "confluence",
+    "category": "collaboration",
+    "severity_fstec": "critical",
+    "has_exploit": "true",
+    "validation_mode": "safe_check_and_vex",
+    "sources": [
+      "https://cve.circl.lu/vuln/CVE-2023-22515",
+      "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-289a"
+    ],
+    "notes": "Безопасный GET-запрос страницы входа (без попытки модификации server-info.action и создания учётных записей) + проверка версии через White-box VEX."
+  },
+  "external_probe": {
+    "method": "GET",
+    "path": "/login.action",
+    "expected_status_codes": [
+      200
+    ],
+    "required_header_regex": {
+      "X-Confluence-Request-Time": ".+"
+    },
+    "required_body_substrings": [
+      "ajs-version-number\" content=\"8."
+    ],
+    "forbidden_body_substrings": [
+      "content=\"8.3.3\"",
+      "content=\"8.4.3\"",
+      "content=\"8.5.2\""
+    ]
+  },
+  "whitebox_vex": {
+    "package_name": "atlassian-confluence",
+    "fixed_versions": [
+      "8.3.3",
+      "8.4.3",
+      "8.5.2"
+    ],
+    "backport_versions": {},
+    "required_module": null,
+    "mitigating_controls": [
+      "setup_endpoints_blocked_on_waf"
+    ]
+  },
+  "retest_2mr": {
+    "closure_criteria": "Confluence обновлён до 8.3.3 / 8.4.3 / 8.5.2+ или доступ к /setup/* и /server-info.action заблокирован на WAF.",
+    "recommended_remediation": "Обновить Confluence Server / Data Center до исправленного релиза (8.3.3, 8.4.3, 8.5.2 и выше) и проверить список администраторов."
+  },
+  "fixtures": {
+    "vulnerable_external": {
+      "status_code": 200,
+      "headers": {
+        "X-Confluence-Request-Time": "1733760000"
+      },
+      "body_snippet": "<meta name=\"ajs-version-number\" content=\"8.5.1\">"
+    },
+    "patched_external": {
+      "status_code": 200,
+      "headers": {
+        "X-Confluence-Request-Time": "1733760001"
+      },
+      "body_snippet": "<meta name=\"ajs-version-number\" content=\"8.5.2\">"
+    },
+    "vulnerable_whitebox": {
+      "package_name": "atlassian-confluence",
+      "installed_version": "8.5.1",
+      "enabled_modules": [],
+      "config_flags": {}
+    },
+    "patched_whitebox": {
+      "package_name": "atlassian-confluence",
+      "installed_version": "8.5.2",
+      "enabled_modules": [],
+      "config_flags": {}
+    }
+  }
+}

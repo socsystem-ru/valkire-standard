@@ -1,0 +1,73 @@
+{
+  "schema_version": "valkire.rule.v1",
+  "rule_id": "VLK-BDU-2024-04914",
+  "identifiers": {
+    "bdu_id": "BDU:2024-04914",
+    "cve_ids": [
+      "CVE-2024-6387"
+    ],
+    "cisa_kev": false,
+    "cwe_ids": [
+      "CWE-362"
+    ],
+    "cpe_patterns": [
+      "cpe:2.3:a:openbsd:openssh:*:*:*:*:*:*:*:*"
+    ]
+  },
+  "meta": {
+    "title": "OpenSSH Server (regreSSHion) — состояние гонки в обработчике SIGALRM (RCE root)",
+    "vendor": "OpenBSD / OpenSSH",
+    "product": "openssh-server",
+    "category": "remote_access",
+    "severity_fstec": "high",
+    "has_exploit": "true",
+    "validation_mode": "whitebox_vex_only",
+    "sources": [
+      "https://service.securitm.ru/vm/vulnerability/fstec/show/BDU:2024-04914",
+      "https://security-tracker.debian.org/tracker/CVE-2024-6387"
+    ],
+    "notes": "Демонстрация снятия ложных срабатываний на отечественных ОС (Astra Linux SE 1.8 / РЕД ОС) и проверки компенсирующей меры LoginGraceTime=0 по БДУ ФСТЭК."
+  },
+  "external_probe": null,
+  "whitebox_vex": {
+    "package_name": "openssh-server",
+    "fixed_versions": [
+      "9.8p1",
+      "9.8p1-1"
+    ],
+    "backport_versions": {
+      "astra": [
+        "1:9.6p1-2~deb10u1astra8se5"
+      ],
+      "debian": [
+        "1:9.2p1-2+deb12u3",
+        "1:9.2p1-2+deb12u10"
+      ],
+      "redos": [
+        "8.7p1-38.el9_4.1.redos"
+      ]
+    },
+    "required_module": null,
+    "mitigating_controls": [
+      "login_grace_time_zero"
+    ]
+  },
+  "retest_2mr": {
+    "closure_criteria": "Установлен пакет openssh >= 9.8p1 или подтверждённый бэкпорт Astra Linux SE 1.8 (1:9.6p1-2~deb10u1astra8se5) / Debian (1:9.2p1-2+deb12u3), либо выставлено LoginGraceTime=0.",
+    "recommended_remediation": "Обновить пакет openssh-server из доверенного репозитория ОС (Astra Linux SE / РЕД ОС / Debian) либо задать LoginGraceTime=0 в /etc/ssh/sshd_config."
+  },
+  "fixtures": {
+    "vulnerable_whitebox": {
+      "package_name": "openssh-server",
+      "installed_version": "9.6p1-1",
+      "enabled_modules": [],
+      "config_flags": {}
+    },
+    "patched_whitebox": {
+      "package_name": "openssh-server",
+      "installed_version": "1:9.6p1-2~deb10u1astra8se5",
+      "enabled_modules": [],
+      "config_flags": {}
+    }
+  }
+}
