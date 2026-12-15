@@ -5,7 +5,7 @@
 [![Spec License](https://img.shields.io/badge/spec%20license-CC%20BY%204.0-8b5cf6)](LICENSE-SPEC.md)
 [![BDU FSTEC](https://img.shields.io/badge/focus-BDU%20FSTEC%20%2B%20OpenVEX-0d9488)](#)
 
-**VALKIRE Standard v1** (Validated Attack-surface & Live Knowledge-driven Intelligence for Risk Evidence) — открытый формат описаний **неразрушающих защитных проверок уязвимостей** для российской практики ИБ (БДУ ФСТЭК России, OpenVEX, бэкпорты Astra Linux / РЕД ОС / Debian, критерии доказательного закрытия 2-МР).
+**VALKIRE Standard v1** (Validated Attack-surface & Live Knowledge-driven Intelligence for Risk Evidence) — открытый формат описаний **неразрушающих защитных проверок уязвимостей** для российской практики ИБ (БДУ ФСТЭК России, OpenVEX, бэкпорты Astra Linux / РЕД ОС / Debian).
 
 > **Принцип стандарта:** правило `.valkire.json` читается инженером глазами за 30 секунд и архитектурно не может нанести ущерб промышленной инфраструктуре. В формате разрешены только безопасные методы (`GET`, `HEAD`, `OPTIONS`) и анализ версий/бэкпортов через White-box OpenVEX.
 
