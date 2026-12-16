@@ -47,7 +47,7 @@
       403
     ],
     "required_header_regex": {
-      "X-Jenkins": "^2\\.(426\\.[0-2]|44[01])"
+      "X-Jenkins": "^2\\.(426\\.[0-2]|44[01])(\\b|$)"
     },
     "required_body_substrings": [],
     "forbidden_body_substrings": []

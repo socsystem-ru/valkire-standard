@@ -111,6 +111,13 @@ def evaluate_external_probe(probe: dict[str, Any], fixture: dict[str, Any]) -> t
         if str(sub) not in body:
             reasons.append(f"в body_snippet отсутствует обязательная подстрока {sub!r}")
 
+    for pattern in probe.get("required_body_regex") or []:
+        try:
+            if re.search(str(pattern), body) is None:
+                reasons.append(f"body_snippet не соответствует обязательному regex {pattern!r}")
+        except re.error as exc:
+            reasons.append(f"некорректный regex в required_body_regex: {exc}")
+
     for sub in probe.get("forbidden_body_substrings") or []:
         if str(sub) in body:
             reasons.append(f"в body_snippet обнаружена запрещённая подстрока {sub!r}")
@@ -336,6 +343,17 @@ def lint_rule(path: Path) -> tuple[list[str], list[str]]:
                         re.compile(str(pattern))
                     except re.error as exc:
                         errors.append(f"Некорректный regex в required_header_regex['{hdr}']: {exc}")
+
+            req_body_rx = probe.get("required_body_regex")
+            if req_body_rx is not None:
+                if not isinstance(req_body_rx, list):
+                    errors.append("external_probe.required_body_regex должен быть списком regex-строк")
+                else:
+                    for pattern in req_body_rx:
+                        try:
+                            re.compile(str(pattern))
+                        except re.error as exc:
+                            errors.append(f"Некорректный regex в required_body_regex: {exc}")
 
             vuln_ext = fixtures.get("vulnerable_external")
             patch_ext = fixtures.get("patched_external")

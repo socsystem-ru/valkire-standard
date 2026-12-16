@@ -67,6 +67,13 @@
           },
           "title": "Forbidden Body Substrings",
           "type": "array"
+        },
+        "required_body_regex": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Required Body Regex",
+          "type": "array"
         }
       },
       "title": "ValkireExternalProbe",

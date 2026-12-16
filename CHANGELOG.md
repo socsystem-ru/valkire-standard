@@ -3,10 +3,11 @@
 ## [1.0.3] — 2026-12-16
 
 ### Исправлено и усилено
-- **Исполнение парных фикстур в линтере (`tools/valkire_lint.py` v1.1.0):** консольный линтер теперь реально исполняет `external_probe` на `vulnerable_external` / `patched_external` и `whitebox_vex` на `vulnerable_whitebox` / `patched_whitebox` (включая `required_module`, `mitigating_controls`, бэкпорты РФ-ОС и мульти-веточные `fixed_versions`), отклоняя ложные срабатывания (false positive).
-- **Обязательная секция `safety`:** поле `safety` добавлено в `required` в `spec/valkire-rule-v1.schema.json`, во все 5 эталонных правил `examples/rules/*.valkire.json`, и проверяется в `tools/valkire_lint.py` (включая лимиты `max_requests`, `rate_limit_rps` и соответствие `external_probe.method` списку `safety.allowed_methods`).
-- **Тесты линтера:** добавлен набор из 16 unit-, мутационных и CLI-тестов `tools/test_valkire_lint.py` (stdlib `unittest`).
-- **Раскрытие роли ИИ (A2H):** добавлен документ `AI_DISCLOSURE.md`.
+- **Исполнение парных фикстур в линтере (`tools/valkire_lint.py` v1.1.0):** консольный линтер исполняет `external_probe` (включая `required_body_regex`) на `vulnerable_external` / `patched_external` и `whitebox_vex` на `vulnerable_whitebox` / `patched_whitebox`, отклоняя ложные срабатывания (false positive).
+- **Устранены ложные срабатывания в эталонных правилах:** добавлено поле `required_body_regex` в `ValkireExternalProbe`; правило Confluence (`BDU:2023-06364`) переведено на точный диапазон уязвимых версий (устранён false positive на `8.5.3+` и `8.6.0+`); в правиле FortiOS (`BDU:2024-01125`) убран неверсионированный паттерн `xxxxxxxx-xxxxx` (устранён false positive на `7.4.4+`); усилены границы regex в правилах Jenkins и 1С-Битрикс.
+- **Обязательная секция `safety`:** поле `safety` добавлено в `required` в `spec/valkire-rule-v1.schema.json`, во все 5 эталонных правил и проверяется в `tools/valkire_lint.py`.
+- **Тесты линтера:** добавлен набор из 18 unit-, мутационных и регрессионных тестов `tools/test_valkire_lint.py` (stdlib `unittest`).
+- **Синхронизация версий и A2H:** версия `1.0.3` синхронизирована в `CITATION.cff`, `CHANGELOG.md` и `VALKIRE_Standard_v1_0.pdf`; добавлен документ `AI_DISCLOSURE.md`.
 
 ## [1.0.2] — 2026-12-16
 

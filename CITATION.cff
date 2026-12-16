@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "Если вы используете стандарт VALKIRE v1 (valkire.rule.v1) в отчётах, исследованиях или инструментах, укажите следующую ссылку."
 title: "VALKIRE Standard v1 (valkire.rule.v1): Validated Attack-surface & Live Knowledge-driven Intelligence for Risk Evidence"
-version: "1.0.1"
+version: "1.0.3"
 doi: 10.5281/zenodo.25276660
 date-released: 2026-12-16
 url: "https://socsystem.ru/standard.html"

@@ -46,7 +46,7 @@
     ],
     "required_header_regex": {
       "X-Powered-CMS": "Bitrix Site Manager",
-      "X-Bitrix-Version": "^(22\\.|23\\.|24\\.[0-2])"
+      "X-Bitrix-Version": "^(22\\.|23\\.|24\\.[0-2]\\d{0,2}(\\.|$))"
     },
     "required_body_substrings": [
       "bitrix"

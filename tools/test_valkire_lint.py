@@ -230,6 +230,46 @@ class TestValkireLintFixtureExecution(unittest.TestCase):
         errs, _ = self._lint_dict(rule)
         self.assertTrue(any("не разрешён в safety.allowed_methods" in e for e in errs))
 
+    def test_required_body_regex_prevents_confluence_853_false_positive(self) -> None:
+        probe = {
+            "method": "GET",
+            "path": "/login.action",
+            "expected_status_codes": [200],
+            "required_header_regex": {"X-Confluence-Request-Time": ".+"},
+            "required_body_substrings": [],
+            "required_body_regex": [
+                r'ajs-version-number"\s+content="(8\.[0-2]\.\d+|8\.3\.[0-2]|8\.4\.[0-2]|8\.5\.[01])"'
+            ],
+            "forbidden_body_substrings": [],
+        }
+        for vuln_ver in ("8.0.0", "8.3.2", "8.4.2", "8.5.1"):
+            ok, _ = valkire_lint.evaluate_external_probe(
+                probe,
+                {
+                    "status_code": 200,
+                    "headers": {"X-Confluence-Request-Time": "1733760000"},
+                    "body_snippet": f'<meta name="ajs-version-number" content="{vuln_ver}">',
+                },
+            )
+            self.assertTrue(ok, f"Expected vulnerable match for {vuln_ver}")
+
+        for patched_ver in ("8.3.3", "8.4.3", "8.5.2", "8.5.3", "8.5.14", "8.6.0", "8.9.1"):
+            ok, _ = valkire_lint.evaluate_external_probe(
+                probe,
+                {
+                    "status_code": 200,
+                    "headers": {"X-Confluence-Request-Time": "1733760001"},
+                    "body_snippet": f'<meta name="ajs-version-number" content="{patched_ver}">',
+                },
+            )
+            self.assertFalse(ok, f"False positive on patched Confluence {patched_ver}")
+
+    def test_invalid_required_body_regex_fails(self) -> None:
+        rule = _base_rule()
+        rule["external_probe"]["required_body_regex"] = ["[broken"]
+        errs, _ = self._lint_dict(rule)
+        self.assertTrue(any("required_body_regex" in e for e in errs))
+
     def test_cli_exit_codes(self) -> None:
         script = str(Path(valkire_lint.__file__).resolve())
         with tempfile.TemporaryDirectory() as td:

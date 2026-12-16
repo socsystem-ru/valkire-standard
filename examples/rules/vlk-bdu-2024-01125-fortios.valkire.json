@@ -46,15 +46,12 @@
       302
     ],
     "required_header_regex": {
-      "Server": "xxxxxxxx-xxxxx|FortiOS/(7\\.4\\.[0-2]|7\\.2\\.[0-6]|7\\.0\\.([0-9]|1[0-3]))"
+      "Server": "FortiOS/(7\\.4\\.[0-2]|7\\.2\\.[0-6]|7\\.0\\.([0-9]|1[0-3]))\\b"
     },
     "required_body_substrings": [
       "fgt_lang"
     ],
-    "forbidden_body_substrings": [
-      "FortiOS 7.4.3",
-      "FortiOS 7.2.7"
-    ]
+    "forbidden_body_substrings": []
   },
   "whitebox_vex": null,
   "retest_2mr": {
@@ -72,9 +69,9 @@
     "patched_external": {
       "status_code": 200,
       "headers": {
-        "Server": "FortiOS/7.4.3"
+        "Server": "FortiOS/7.4.4"
       },
-      "body_snippet": "<html><title>SSL VPN</title><meta content='FortiOS 7.4.3'/></html>"
+      "body_snippet": "<html><title>SSL VPN</title><script>var fgt_lang='ru';</script></html>"
     }
   }
 }

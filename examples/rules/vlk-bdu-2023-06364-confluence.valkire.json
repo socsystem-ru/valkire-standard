@@ -48,13 +48,10 @@
     "required_header_regex": {
       "X-Confluence-Request-Time": ".+"
     },
-    "required_body_substrings": [
-      "ajs-version-number\" content=\"8."
-    ],
-    "forbidden_body_substrings": [
-      "content=\"8.3.3\"",
-      "content=\"8.4.3\"",
-      "content=\"8.5.2\""
+    "required_body_substrings": [],
+    "forbidden_body_substrings": [],
+    "required_body_regex": [
+      "ajs-version-number\"\\s+content=\"(8\\.[0-2]\\.\\d+|8\\.3\\.[0-2]|8\\.4\\.[0-2]|8\\.5\\.[01])\""
     ]
   },
   "whitebox_vex": {
@@ -87,7 +84,7 @@
       "headers": {
         "X-Confluence-Request-Time": "1733760001"
       },
-      "body_snippet": "<meta name=\"ajs-version-number\" content=\"8.5.2\">"
+      "body_snippet": "<meta name=\"ajs-version-number\" content=\"8.5.3\">"
     },
     "vulnerable_whitebox": {
       "package_name": "atlassian-confluence",
