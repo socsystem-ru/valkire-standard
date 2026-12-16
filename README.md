@@ -4,8 +4,11 @@
 [![Code License](https://img.shields.io/badge/code%20license-Apache%202.0-22c55e)](LICENSE)
 [![Spec License](https://img.shields.io/badge/spec%20license-CC%20BY%204.0-8b5cf6)](LICENSE-SPEC.md)
 [![BDU FSTEC](https://img.shields.io/badge/focus-BDU%20FSTEC%20%2B%20OpenVEX-0d9488)](#)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25276660.svg)](https://doi.org/10.5281/zenodo.25276660)
 
-**VALKIRE Standard v1** (Validated Attack-surface & Live Knowledge-driven Intelligence for Risk Evidence) — открытый формат описаний **неразрушающих защитных проверок уязвимостей** для российской практики ИБ (БДУ ФСТЭК России, OpenVEX, бэкпорты Astra Linux / РЕД ОС / Debian, критерии доказательного закрытия 2-МР).
+**VALKIRE Standard v1** (Validated Attack-surface & Live Knowledge-driven Intelligence for Risk Evidence) — открытый формат описаний **неразрушающих защитных проверок уязвимостей** для российской практики ИБ (БДУ ФСТЭК России, OpenVEX, бэкпорты Astra Linux / РЕД ОС / Debian). 
+
+Не является нормативным документом или официальным стандартом ФСТЭК России; предназначена для машиночитаемой работы с открытыми карточками БДУ ФСТЭК, CVE/KEV и OpenVEX.
 
 > **Принцип стандарта:** правило `.valkire.json` читается инженером глазами за 30 секунд и архитектурно не может нанести ущерб промышленной инфраструктуре. В формате разрешены только безопасные методы (`GET`, `HEAD`, `OPTIONS`) и анализ версий/бэкпортов через White-box OpenVEX.
 
@@ -41,7 +44,7 @@ python3 tools/valkire_lint.py examples/rules/
 
 Этот репозиторий содержит **открытую спецификацию стандарта**, открытый линтер и примеры правил.
 
-Для промышленного внедрения в контуре заказчика доступна коммерческая платформа **[SOCSystem · VALKIRE](https://socsystem.ru)** (свидетельство правообладателя на программу для ЭВМ № 2026687338):
+Для промышленного внедрения в контуре заказчика доступна коммерческая платформа **[SOCSystem · VALKIRE](https://socsystem.ru)** :
 - **Движок защитной валидации** с изоляцией Egress Proxy (IP-Pinning), криптографическим хранилищем доказательств (AES-256-GCM + SHA3-256 / ГОСТ), Read-Only SSH-коллектором, контролем повторной проверки (2-МР) и адаптивным ядром `SOCSystem Core` (технологии DNA, Bandit и MCTS).
 - **Подписка `VALKIRE Verified RulePack`** — оперативные криптографически подписанные пакеты правил под новые критические БДУ ФСТЭК (в том числе в рамках SLA 24 часа) и обновления отечественных ОС.
 - **Отчётность под ФСТЭК России** — выгрузка OpenVEX, Протокола анализа защищённости и материалов для защиты показателя КЗИ.
