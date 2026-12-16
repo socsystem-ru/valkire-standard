@@ -4,6 +4,7 @@
 [![Code License](https://img.shields.io/badge/code%20license-Apache%202.0-22c55e)](LICENSE)
 [![Spec License](https://img.shields.io/badge/spec%20license-CC%20BY%204.0-8b5cf6)](LICENSE-SPEC.md)
 [![BDU FSTEC](https://img.shields.io/badge/focus-BDU%20FSTEC%20%2B%20OpenVEX-0d9488)](#)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25276660.svg)](https://doi.org/10.5281/zenodo.25276660)
 
 **VALKIRE Standard v1** (Validated Attack-surface & Live Knowledge-driven Intelligence for Risk Evidence) — открытый формат описаний **неразрушающих защитных проверок уязвимостей** для российской практики ИБ (БДУ ФСТЭК России, OpenVEX, бэкпорты Astra Linux / РЕД ОС / Debian).
 
