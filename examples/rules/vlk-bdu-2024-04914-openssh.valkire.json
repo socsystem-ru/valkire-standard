@@ -28,6 +28,18 @@
     ],
     "notes": "Демонстрация снятия ложных срабатываний на отечественных ОС (Astra Linux SE 1.8 / РЕД ОС) и проверки компенсирующей меры LoginGraceTime=0 по БДУ ФСТЭК."
   },
+  "safety": {
+    "non_destructive": true,
+    "allowed_methods": [
+      "GET",
+      "HEAD",
+      "OPTIONS"
+    ],
+    "max_requests": 1,
+    "forbid_body_payload": true,
+    "waf_bypass_forbidden": true,
+    "rate_limit_rps": 2.0
+  },
   "external_probe": null,
   "whitebox_vex": {
     "package_name": "openssh-server",

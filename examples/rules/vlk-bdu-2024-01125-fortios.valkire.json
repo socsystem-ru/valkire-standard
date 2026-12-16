@@ -28,6 +28,16 @@
     ],
     "notes": "Неразрушающая проверка доступности портала SSL VPN и незащищённой ветки FortiOS (без отправки переполняющего буфер запроса)."
   },
+  "safety": {
+    "non_destructive": true,
+    "allowed_methods": [
+      "GET"
+    ],
+    "max_requests": 1,
+    "forbid_body_payload": true,
+    "waf_bypass_forbidden": true,
+    "rate_limit_rps": 2.0
+  },
   "external_probe": {
     "method": "GET",
     "path": "/remote/login",

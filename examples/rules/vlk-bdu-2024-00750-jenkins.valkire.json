@@ -28,6 +28,17 @@
     ],
     "notes": "Неразрушающий HEAD-запрос проверяет заголовок X-Jenkins без обращения к CLI-парсеру @file; White-box VEX учитывает обновления РЕД ОС 7.3 и LTS 2.426.3+."
   },
+  "safety": {
+    "non_destructive": true,
+    "allowed_methods": [
+      "HEAD",
+      "GET"
+    ],
+    "max_requests": 1,
+    "forbid_body_payload": true,
+    "waf_bypass_forbidden": true,
+    "rate_limit_rps": 2.0
+  },
   "external_probe": {
     "method": "HEAD",
     "path": "/",

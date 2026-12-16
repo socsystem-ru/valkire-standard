@@ -525,6 +525,7 @@
     "rule_id",
     "identifiers",
     "meta",
+    "safety",
     "retest_2mr",
     "fixtures"
   ],
