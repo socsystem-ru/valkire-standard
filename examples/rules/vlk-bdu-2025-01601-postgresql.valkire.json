@@ -1,0 +1,92 @@
+{
+  "schema_version": "valkire.rule.v1",
+  "rule_id": "VLK-BDU-2025-01601",
+  "identifiers": {
+    "bdu_id": "BDU:2025-01601",
+    "cve_ids": [
+      "CVE-2025-1094"
+    ],
+    "cisa_kev": false,
+    "cwe_ids": [
+      "CWE-89",
+      "CWE-149"
+    ],
+    "cpe_patterns": [
+      "cpe:2.3:a:postgresql:postgresql:*:*:*:*:*:*:*:*"
+    ]
+  },
+  "meta": {
+    "title": "PostgreSQL (libpq) — некорректная нейтрализация кавычек в PQescapeLiteral / PQescapeIdentifier (SQLi)",
+    "vendor": "PostgreSQL Global Development Group",
+    "product": "libpq5",
+    "category": "database",
+    "severity_fstec": "critical",
+    "has_exploit": "true",
+    "validation_mode": "whitebox_vex_only",
+    "sources": [
+      "https://www.postgresql.org/support/security/CVE-2025-1094/",
+      "https://security-tracker.debian.org/tracker/CVE-2025-1094",
+      "https://nvd.nist.gov/vuln/detail/CVE-2025-1094"
+    ],
+    "notes": "White-box VEX проверка клиентской библиотеки libpq5 с учётом бэкпортов Astra Linux SE 1.7/1.8, Альт 10 и Debian."
+  },
+  "safety": {
+    "non_destructive": true,
+    "allowed_methods": [
+      "GET",
+      "HEAD",
+      "OPTIONS"
+    ],
+    "max_requests": 1,
+    "forbid_body_payload": true,
+    "waf_bypass_forbidden": true,
+    "rate_limit_rps": 2.0
+  },
+  "external_probe": null,
+  "whitebox_vex": {
+    "package_name": "libpq5",
+    "fixed_versions": [
+      "13.19",
+      "14.16",
+      "15.11",
+      "16.7",
+      "17.3"
+    ],
+    "backport_versions": {
+      "astra": [
+        "0:15.12-astra.se1",
+        "1:11.22-astra.se5.1+ci3"
+      ],
+      "altlinux": [
+        "0:16.8-alt0.c10f2.1",
+        "0:17.4-alt0.p10.1"
+      ],
+      "debian": [
+        "13.20-0+deb11u1",
+        "15.11-0+deb12u1"
+      ]
+    },
+    "required_module": null,
+    "mitigating_controls": [
+      "utf8_only_client_encoding"
+    ]
+  },
+  "retest_2mr": {
+    "closure_criteria": "Установлена версия libpq5 / PostgreSQL >= 13.19 / 14.16 / 15.11 / 16.7 / 17.3 либо подтверждённый бэкпорт Astra Linux SE / Альт 10 / Debian.",
+    "recommended_remediation": "Обновить пакеты libpq5 и postgresql до актуального минорного релиза (рекомендуются ветки 13.20, 14.17, 15.12, 16.8, 17.4+ с исправлением регрессии)."
+  },
+  "fixtures": {
+    "vulnerable_whitebox": {
+      "package_name": "libpq5",
+      "installed_version": "15.10-0+deb12u1",
+      "enabled_modules": [],
+      "config_flags": {}
+    },
+    "patched_whitebox": {
+      "package_name": "libpq5",
+      "installed_version": "0:15.12-astra.se1",
+      "enabled_modules": [],
+      "config_flags": {}
+    }
+  }
+}

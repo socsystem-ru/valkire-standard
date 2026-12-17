@@ -1,0 +1,90 @@
+{
+  "schema_version": "valkire.rule.v1",
+  "rule_id": "VLK-BDU-2025-12820",
+  "identifiers": {
+    "bdu_id": "BDU:2025-12820",
+    "cve_ids": [
+      "CVE-2025-46817"
+    ],
+    "cisa_kev": false,
+    "cwe_ids": [
+      "CWE-190"
+    ],
+    "cpe_patterns": [
+      "cpe:2.3:a:redis:redis:*:*:*:*:*:*:*:*"
+    ]
+  },
+  "meta": {
+    "title": "Redis — целочисленное переполнение при выполнении Lua-скриптов (RCE)",
+    "vendor": "Redis Ltd.",
+    "product": "redis",
+    "category": "database",
+    "severity_fstec": "critical",
+    "has_exploit": "true",
+    "validation_mode": "whitebox_vex_only",
+    "sources": [
+      "https://github.com/redis/redis/security/advisories/GHSA-m8fj-85cg-7vhp",
+      "https://security-tracker.debian.org/tracker/CVE-2025-46817",
+      "https://nvd.nist.gov/vuln/detail/CVE-2025-46817"
+    ],
+    "notes": "White-box VEX проверка СУБД Redis с бэкпортами Альт 10, Debian и RHEL, а также учётом компенсирующей меры ACL-ограничения Lua."
+  },
+  "safety": {
+    "non_destructive": true,
+    "allowed_methods": [
+      "GET",
+      "HEAD",
+      "OPTIONS"
+    ],
+    "max_requests": 1,
+    "forbid_body_payload": true,
+    "waf_bypass_forbidden": true,
+    "rate_limit_rps": 2.0
+  },
+  "external_probe": null,
+  "whitebox_vex": {
+    "package_name": "redis",
+    "fixed_versions": [
+      "6.2.20",
+      "7.2.11",
+      "7.4.6",
+      "8.0.4",
+      "8.2.2"
+    ],
+    "backport_versions": {
+      "altlinux": [
+        "0:7.2.11-alt1"
+      ],
+      "debian": [
+        "5:7.0.15-1~deb12u6",
+        "5:8.0.2-3+deb13u1"
+      ],
+      "rhel": [
+        "6.2.20-1.el9_6",
+        "7.2.11-1.module+el9.7.0+23559+d075163a"
+      ]
+    },
+    "required_module": null,
+    "mitigating_controls": [
+      "redis_lua_eval_disabled_acl"
+    ]
+  },
+  "retest_2mr": {
+    "closure_criteria": "Установлен Redis >= 6.2.20 / 7.2.11 / 7.4.6 / 8.0.4 / 8.2.2 или подтверждённый бэкпорт ОС, либо выполнение EVAL/EVALSHA запрещено через Redis ACL.",
+    "recommended_remediation": "Обновить пакет redis из доверенного репозитория ОС и ограничить команды @scripting (EVAL/EVALSHA) через ACL для непривилегированных клиентов."
+  },
+  "fixtures": {
+    "vulnerable_whitebox": {
+      "package_name": "redis",
+      "installed_version": "7.2.10",
+      "enabled_modules": [],
+      "config_flags": {}
+    },
+    "patched_whitebox": {
+      "package_name": "redis",
+      "installed_version": "0:7.2.11-alt1",
+      "enabled_modules": [],
+      "config_flags": {}
+    }
+  }
+}

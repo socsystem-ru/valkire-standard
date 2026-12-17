@@ -1,0 +1,107 @@
+{
+  "schema_version": "valkire.rule.v1",
+  "rule_id": "VLK-BDU-2025-14561",
+  "identifiers": {
+    "bdu_id": "BDU:2025-14561",
+    "cve_ids": [
+      "CVE-2025-41115"
+    ],
+    "cisa_kev": false,
+    "cwe_ids": [
+      "CWE-266"
+    ],
+    "cpe_patterns": [
+      "cpe:2.3:a:grafana:grafana:*:*:*:*:enterprise:*:*:*"
+    ]
+  },
+  "meta": {
+    "title": "Grafana Enterprise 12.x (SCIM) — некорректное назначение привилегий и подмена пользователя (CVSS 10.0)",
+    "vendor": "Grafana Labs",
+    "product": "grafana",
+    "category": "monitoring",
+    "severity_fstec": "critical",
+    "has_exploit": "false",
+    "validation_mode": "safe_check_and_vex",
+    "sources": [
+      "https://grafana.com/security/security-advisories/cve-2025-41115/",
+      "https://nvd.nist.gov/vuln/detail/CVE-2025-41115"
+    ],
+    "notes": "Гибридная проверка: безопасный GET /api/health для идентификации уязвимой ветки 12.x + white-box VEX с учётом бэкпорта Альт 10 и флага отключения SCIM."
+  },
+  "safety": {
+    "non_destructive": true,
+    "allowed_methods": [
+      "GET"
+    ],
+    "max_requests": 1,
+    "forbid_body_payload": true,
+    "waf_bypass_forbidden": true,
+    "rate_limit_rps": 2.0
+  },
+  "external_probe": {
+    "method": "GET",
+    "path": "/api/health",
+    "expected_status_codes": [
+      200
+    ],
+    "required_header_regex": {},
+    "required_body_substrings": [
+      "\"database\""
+    ],
+    "forbidden_body_substrings": [],
+    "required_body_regex": [
+      "\"version\"\\s*:\\s*\"12\\.(0\\.[0-6]|1\\.[0-3]|2\\.[01])\""
+    ]
+  },
+  "whitebox_vex": {
+    "package_name": "grafana",
+    "fixed_versions": [
+      "12.0.7",
+      "12.1.4",
+      "12.2.2",
+      "12.3.0"
+    ],
+    "backport_versions": {
+      "altlinux": [
+        "0:12.3.2-alt1",
+        "0:12.3.6-alt1"
+      ]
+    },
+    "required_module": null,
+    "mitigating_controls": [
+      "scim_provisioning_disabled"
+    ]
+  },
+  "retest_2mr": {
+    "closure_criteria": "Grafana обновлена до 12.0.7 / 12.1.4 / 12.2.2 / 12.3.0+ (или бэкпорта ОС), либо отключены enableSCIM и [auth.scim] user_sync_enabled.",
+    "recommended_remediation": "Обновить Grafana Enterprise до исправленного релиза (12.0.7, 12.1.4, 12.2.2, 12.3.0+) и проверить конфигурацию SCIM."
+  },
+  "fixtures": {
+    "vulnerable_external": {
+      "status_code": 200,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body_snippet": "{\"commit\":\"abc123\",\"database\":\"ok\",\"version\":\"12.2.1\"}"
+    },
+    "patched_external": {
+      "status_code": 200,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body_snippet": "{\"commit\":\"def456\",\"database\":\"ok\",\"version\":\"12.3.0\"}"
+    },
+    "vulnerable_whitebox": {
+      "package_name": "grafana",
+      "installed_version": "12.2.1",
+      "enabled_modules": [],
+      "config_flags": {}
+    },
+    "patched_whitebox": {
+      "package_name": "grafana",
+      "installed_version": "0:12.3.2-alt1",
+      "enabled_modules": [],
+      "config_flags": {}
+    }
+  }
+}

@@ -7,7 +7,8 @@
 - **Эталонный конвертер `tools/valkire2vex.py` (v1.2.1, stdlib only):** проверка контракта (`--check-only`) и детерминированная конвертация `valkire.result.v1` в **OpenVEX v0.2.0** (`products[].identifiers.purl`, `action_statement_timestamp`, `impact_statement`) и **CycloneDX 1.5 VEX** (`serialNumber`, `metadata.tools`, `firstIssued`/`lastUpdated`). Поддерживаются флаги `--backport-as {fixed,not_affected}` и `--timestamp`.
 - **Набор тестов `tools/test_valkire2vex.py`:** 19 unit-, негативных, мутационных и end-to-end CLI-тестов (всего в репозитории 37 тестов).
 - **Документация, PDF и эталонные примеры:** `docs/INTEROPERABILITY.md` (Раздел 10), обновлённое PDF-издание `VALKIRE_Standard_v1_0.pdf` (редакция `1.1.0`) и согласованные примеры `examples/results/example.{result,openvex,cdx}.json` на базе канонического правила `VLK-BDU-2024-04914` (OpenSSH backport).
-- **CI (`.github/workflows/validate-rules.yml`):** автопрогон 37 тестов, линтера на 5 эталонных правилах и воспроизводимая smoke-проверка `diff` эталонных OpenVEX / CycloneDX документов.
+- **10 эталонных правил БДУ ФСТЭК (`examples/rules/`):** расширена коллекция канонических карточек (добавлены Apache HTTP Server `mod_rewrite` `BDU:2024-04936`, PostgreSQL `libpq5` `BDU:2025-01601`, OpenSSL 3.x `BDU:2026-00890`, Redis Lua `BDU:2025-12820` и Grafana SCIM `BDU:2025-14561` с реальными бэкпортами Astra Linux SE, РЕД ОС 8 и Альт 10; всего 10 правил, 28 исполняемых фикстур).
+- **CI (`.github/workflows/validate-rules.yml`):** автопрогон 37 тестов, линтера на 10 эталонных правилах и воспроизводимая smoke-проверка `diff` эталонных OpenVEX / CycloneDX документов.
 
 ## [1.0.3] — 2026-12-16
 

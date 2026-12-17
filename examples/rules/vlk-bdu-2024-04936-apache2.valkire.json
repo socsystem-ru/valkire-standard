@@ -1,0 +1,120 @@
+{
+  "schema_version": "valkire.rule.v1",
+  "rule_id": "VLK-BDU-2024-04936",
+  "identifiers": {
+    "bdu_id": "BDU:2024-04936",
+    "cve_ids": [
+      "CVE-2024-38475"
+    ],
+    "cisa_kev": true,
+    "cwe_ids": [
+      "CWE-116"
+    ],
+    "cpe_patterns": [
+      "cpe:2.3:a:apache:http_server:*:*:*:*:*:*:*:*"
+    ]
+  },
+  "meta": {
+    "title": "Apache HTTP Server (mod_rewrite) — некорректное экранирование подстановок URL (RCE / раскрытие исходного кода)",
+    "vendor": "Apache Software Foundation",
+    "product": "apache2",
+    "category": "web_infrastructure",
+    "severity_fstec": "critical",
+    "has_exploit": "true",
+    "validation_mode": "safe_check_and_vex",
+    "sources": [
+      "https://httpd.apache.org/security/vulnerabilities_24.html#CVE-2024-38475",
+      "https://security-tracker.debian.org/tracker/CVE-2024-38475",
+      "https://nvd.nist.gov/vuln/detail/CVE-2024-38475"
+    ],
+    "notes": "Гибридная проверка: безопасный HEAD-запрос баннера Server + white-box проверка наличия модуля mod_rewrite и бэкпортов Astra Linux SE 1.7/1.8, Альт 10 и Debian."
+  },
+  "safety": {
+    "non_destructive": true,
+    "allowed_methods": [
+      "HEAD",
+      "GET"
+    ],
+    "max_requests": 1,
+    "forbid_body_payload": true,
+    "waf_bypass_forbidden": true,
+    "rate_limit_rps": 2.0
+  },
+  "external_probe": {
+    "method": "HEAD",
+    "path": "/",
+    "expected_status_codes": [
+      200,
+      301,
+      302,
+      403
+    ],
+    "required_header_regex": {
+      "Server": "Apache/2\\.4\\.([0-9]|[1-5][0-9])\\b"
+    },
+    "required_body_substrings": [],
+    "forbidden_body_substrings": [],
+    "required_body_regex": []
+  },
+  "whitebox_vex": {
+    "package_name": "apache2",
+    "fixed_versions": [
+      "2.4.60",
+      "2.4.61",
+      "2.4.62"
+    ],
+    "backport_versions": {
+      "astra": [
+        "0:2.4.57-2+astra.se5",
+        "0:2.4.62-3astra.se1"
+      ],
+      "altlinux": [
+        "1:2.4.61-alt1"
+      ],
+      "debian": [
+        "2.4.61-1~deb11u1",
+        "2.4.61-1~deb12u1"
+      ]
+    },
+    "required_module": "mod_rewrite",
+    "mitigating_controls": [
+      "mod_rewrite_disabled"
+    ]
+  },
+  "retest_2mr": {
+    "closure_criteria": "Установлен Apache HTTP Server >= 2.4.60 или подтверждённый бэкпорт Astra Linux SE / Альт 10 / Debian, либо модуль mod_rewrite отключён.",
+    "recommended_remediation": "Обновить пакет apache2/httpd из доверенного репозитория ОС (Astra Linux SE, Альт, Debian, RHEL) до исправленной сборки."
+  },
+  "fixtures": {
+    "vulnerable_external": {
+      "status_code": 200,
+      "headers": {
+        "Server": "Apache/2.4.59 (Unix)"
+      },
+      "body_snippet": ""
+    },
+    "patched_external": {
+      "status_code": 200,
+      "headers": {
+        "Server": "Apache/2.4.62 (Debian)"
+      },
+      "body_snippet": ""
+    },
+    "vulnerable_whitebox": {
+      "package_name": "apache2",
+      "installed_version": "2.4.57-2",
+      "enabled_modules": [
+        "mod_rewrite"
+      ],
+      "config_flags": {}
+    },
+    "patched_whitebox": {
+      "package_name": "apache2",
+      "installed_version": "0:2.4.57-2+astra.se5",
+      "enabled_modules": [
+        "mod_rewrite"
+      ],
+      "config_flags": {}
+    }
+  }
+}
