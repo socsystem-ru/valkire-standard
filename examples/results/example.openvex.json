@@ -1,0 +1,30 @@
+{
+  "@context": "https://openvex.dev/ns/v0.2.0",
+  "author": "SOCSystem VALKIRE",
+  "role": "Security validation tool",
+  "timestamp": "2026-12-17T06:30:00Z",
+  "version": 1,
+  "tooling": "VALKIRE valkire2vex/1.2.1",
+  "statements": [
+    {
+      "vulnerability": {
+        "name": "CVE-2024-6387",
+        "aliases": [
+          "BDU:2024-04914"
+        ]
+      },
+      "products": [
+        {
+          "@id": "pkg:deb/debian/openssh-server@1%3A9.2p1-2+deb12u3?arch=amd64",
+          "identifiers": {
+            "purl": "pkg:deb/debian/openssh-server@1%3A9.2p1-2+deb12u3?arch=amd64"
+          }
+        }
+      ],
+      "status": "fixed",
+      "timestamp": "2026-12-17T06:00:00Z",
+      "status_notes": "valkire_rule=VLK-BDU-2024-04914 | verdict=fixed_by_backport | installed_version=1:9.2p1-2+deb12u3 | evidence_sha3_256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "@id": "https://socsystem.ru/vex/cca4abe170ccd31a7fc987381e7db134"
+}

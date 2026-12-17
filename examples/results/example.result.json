@@ -1,0 +1,16 @@
+{
+  "schema_version": "valkire.result.v1",
+  "results": [
+    {
+      "rule_id": "VLK-BDU-2024-04914",
+      "verdict": "fixed_by_backport",
+      "product_purl": "pkg:deb/debian/openssh-server@1%3A9.2p1-2+deb12u3?arch=amd64",
+      "target": "ssh://10.0.1.5:22",
+      "mode": "whitebox_vex_only",
+      "installed_version": "1:9.2p1-2+deb12u3",
+      "evidence_sha3_256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "fixtures_ok": true,
+      "checked_at": "2026-12-17T06:00:00Z"
+    }
+  ]
+}

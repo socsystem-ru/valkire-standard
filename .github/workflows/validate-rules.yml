@@ -1,4 +1,4 @@
-name: Validate VALKIRE Rules
+name: Validate VALKIRE Rules & Interop
 
 on:
   push:
@@ -7,19 +7,39 @@ on:
     branches: [ main ]
 
 jobs:
-  lint:
+  validate:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
-      - name: Run VALKIRE Linter Unit & Mutation Tests
+      - name: Syntax check
+        run: python3 -m py_compile tools/*.py
+
+      - name: Run unit, fixture-execution & VEX interop tests
         run: python3 -m unittest discover -s tools -p "test_*.py" -v
 
-      - name: Run VALKIRE Standard v1 Linter (with fixture execution)
-        run: python3 tools/valkire_lint.py -v examples/rules/
+      - name: Validate example rules and execute paired fixtures
+        run: python3 tools/valkire_lint.py examples/rules/*.valkire.json -v
+
+      - name: End-to-end VALKIRE result -> OpenVEX & CycloneDX smoke check
+        run: |
+          python3 tools/valkire2vex.py --results examples/results/example.result.json --check-only
+          python3 tools/valkire2vex.py \
+            --results examples/results/example.result.json \
+            --rules examples/rules \
+            --format openvex \
+            --timestamp 2026-12-17T06:30:00Z \
+            -o /tmp/smoke.openvex.json
+          python3 tools/valkire2vex.py \
+            --results examples/results/example.result.json \
+            --rules examples/rules \
+            --format cyclonedx \
+            --timestamp 2026-12-17T06:30:00Z \
+            -o /tmp/smoke.cdx.json
+          diff -u examples/results/example.openvex.json /tmp/smoke.openvex.json
+          diff -u examples/results/example.cdx.json /tmp/smoke.cdx.json

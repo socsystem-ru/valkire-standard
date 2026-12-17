@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://socsystem.ru/schemas/valkire.result.v1.schema.json",
+  "title": "VALKIRE Verification Result v1",
+  "description": "Machine-readable verification outcome produced by executing a valkire.rule.v1 rule against a target product, designed for deterministic conversion to OpenVEX v0.2.0 and CycloneDX 1.5 VEX.",
+  "type": "object",
+  "required": ["schema_version", "results"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": "valkire.result.v1" },
+    "results": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/result" }
+    }
+  },
+  "$defs": {
+    "result": {
+      "type": "object",
+      "required": ["rule_id", "verdict", "product_purl", "checked_at"],
+      "additionalProperties": false,
+      "properties": {
+        "rule_id": {
+          "type": "string",
+          "pattern": "^VLK-[A-Z0-9-]{4,48}$"
+        },
+        "rule_sha3_256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "verdict": {
+          "type": "string",
+          "enum": [
+            "confirmed_direct_exploitable",
+            "confirmed_vulnerable_config_conditional",
+            "fixed_by_backport",
+            "not_affected",
+            "component_not_present",
+            "blocked_by_control",
+            "manual_review"
+          ]
+        },
+        "product_purl": {
+          "type": "string",
+          "pattern": "^pkg:[a-z0-9.+_-]+/.+"
+        },
+        "target": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "safe_check_and_vex",
+            "safe_check_only",
+            "whitebox_vex_only",
+            "manual_review_only"
+          ]
+        },
+        "preconditions": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "controls": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "installed_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence_sha3_256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "fixtures_ok": { "type": "boolean" },
+        "checked_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "verdict": { "const": "confirmed_vulnerable_config_conditional" }
+            }
+          },
+          "then": {
+            "required": ["preconditions"],
+            "properties": { "preconditions": { "minItems": 1 } }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "verdict": { "const": "blocked_by_control" }
+            }
+          },
+          "then": {
+            "required": ["controls"],
+            "properties": { "controls": { "minItems": 1 } }
+          }
+        }
+      ]
+    }
+  }
+}

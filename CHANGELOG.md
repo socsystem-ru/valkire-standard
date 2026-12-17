@@ -1,5 +1,14 @@
 # История версий VALKIRE Standard
 
+## [1.1.0] — 2026-12-17
+
+### Добавлено (Interoperability: OpenVEX v0.2.0 и CycloneDX 1.5 VEX)
+- **Схема результата прогона `valkire.result.v1` (`spec/valkire-result-v1.schema.json`):** формализованы 7 вердиктов (включая выделенный `fixed_by_backport`), строгая проверка `preconditions[]` / `controls[]`, `product_purl`, `checked_at` и синхронизированный с `valkire.rule.v1` паттерн `rule_id` (`^VLK-[A-Z0-9-]{4,48}$`).
+- **Эталонный конвертер `tools/valkire2vex.py` (v1.2.1, stdlib only):** проверка контракта (`--check-only`) и детерминированная конвертация `valkire.result.v1` в **OpenVEX v0.2.0** (`products[].identifiers.purl`, `action_statement_timestamp`, `impact_statement`) и **CycloneDX 1.5 VEX** (`serialNumber`, `metadata.tools`, `firstIssued`/`lastUpdated`). Поддерживаются флаги `--backport-as {fixed,not_affected}` и `--timestamp`.
+- **Набор тестов `tools/test_valkire2vex.py`:** 19 unit-, негативных, мутационных и end-to-end CLI-тестов (всего в репозитории 37 тестов).
+- **Документация, PDF и эталонные примеры:** `docs/INTEROPERABILITY.md` (Раздел 10), обновлённое PDF-издание `VALKIRE_Standard_v1_0.pdf` (редакция `1.1.0`) и согласованные примеры `examples/results/example.{result,openvex,cdx}.json` на базе канонического правила `VLK-BDU-2024-04914` (OpenSSH backport).
+- **CI (`.github/workflows/validate-rules.yml`):** автопрогон 37 тестов, линтера на 5 эталонных правилах и воспроизводимая smoke-проверка `diff` эталонных OpenVEX / CycloneDX документов.
+
 ## [1.0.3] — 2026-12-16
 
 ### Исправлено и усилено
