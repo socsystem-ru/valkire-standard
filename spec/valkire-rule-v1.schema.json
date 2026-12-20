@@ -1,4 +1,6 @@
 {
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://socsystem.ru/schemas/valkire-rule-v1.schema.json",
   "$defs": {
     "ValkireExternalFixture": {
       "properties": {
@@ -537,7 +539,5 @@
     "fixtures"
   ],
   "title": "ValkireRule",
-  "type": "object",
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://socsystem.ru/schemas/valkire.rule.v1.schema.json"
+  "type": "object"
 }

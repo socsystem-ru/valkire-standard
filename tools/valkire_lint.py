@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
-LINTER_VERSION = "1.1.0"
+LINTER_VERSION = "1.2.0"
 
 ALLOWED_METHODS = {"GET", "HEAD", "OPTIONS"}
 ALLOWED_MODES = {
@@ -28,45 +28,20 @@ RULE_ID_RE = re.compile(r"^VLK-[A-Z0-9-]{4,48}$")
 BDU_RE = re.compile(r"^BDU:\d{4}-\d{4,6}$")
 FORBIDDEN_PATH_TOKENS = ("..", ";", "|", "`", "$(", "${", "<script", "'", "\"")
 TRUTHY_FLAGS = {"true", "1", "yes", "enabled", "on"}
-DISTRO_TOKENS = ("astra", "redos", "alt", "deb", "ubuntu", "el", "rhel", "centos", "alpine")
-
-
-def _parse_version_core(raw: str) -> tuple[int, tuple[int, ...], str]:
-    """Parse version string into (epoch, numeric_core_tuple, raw_normalized).
-
-    Examples:
-      '8.5.1' -> (0, (8, 5, 1), '8.5.1')
-      '9.8p1-1' -> (0, (9, 8, 1), '9.8p1-1')
-      '1:9.6p1-2~deb10u1astra8se5' -> (1, (9, 6, 1), '1:9.6p1-2~deb10u1astra8se5')
-    """
-    s = raw.strip()
-    epoch = 0
-    rest = s
-    if ":" in rest:
-        ep_part, after = rest.split(":", 1)
-        if ep_part.isdigit():
-            epoch = int(ep_part)
-            rest = after
-    # Take upstream part before Debian/RPM revision '-' or '~'
-    upstream = re.split(r"[-~+]", rest, maxsplit=1)[0]
-    nums = tuple(int(x) for x in re.findall(r"\d+", upstream))
-    return epoch, nums, s
-
-
-def _has_distro_tag(raw: str) -> bool:
-    low = raw.lower()
-    return ":" in low or any(tok in low for tok in DISTRO_TOKENS)
-
-
-def _compare_num_tuples(a: tuple[int, ...], b: tuple[int, ...]) -> int:
-    max_len = max(len(a), len(b))
-    pa = a + (0,) * (max_len - len(a))
-    pb = b + (0,) * (max_len - len(b))
-    if pa < pb:
-        return -1
-    if pa > pb:
-        return 1
-    return 0
+try:
+    from version_utils import (
+        DISTRO_TOKENS,
+        compare_num_tuples as _compare_num_tuples,
+        has_distro_tag as _has_distro_tag,
+        parse_version_core as _parse_version_core,
+    )
+except ImportError:
+    from tools.version_utils import (
+        DISTRO_TOKENS,
+        compare_num_tuples as _compare_num_tuples,
+        has_distro_tag as _has_distro_tag,
+        parse_version_core as _parse_version_core,
+    )
 
 
 def evaluate_external_probe(probe: dict[str, Any], fixture: dict[str, Any]) -> tuple[bool, list[str]]:

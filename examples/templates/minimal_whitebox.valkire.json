@@ -1,0 +1,81 @@
+{
+  "schema_version": "valkire.rule.v1",
+  "rule_id": "VLK-BDU-2026-00001",
+  "identifiers": {
+    "bdu_id": "BDU:2026-00001",
+    "cve_ids": [
+      "CVE-2026-00001"
+    ],
+    "cisa_kev": false,
+    "cwe_ids": [
+      "CWE-20"
+    ],
+    "cpe_patterns": [
+      "cpe:2.3:a:vendor:product:*:*:*:*:*:*:*:*"
+    ]
+  },
+  "meta": {
+    "title": "Шаблон white-box правила VALKIRE (бэкпорты ОС РФ)",
+    "vendor": "Example Vendor",
+    "product": "example-pkg",
+    "category": "system_service",
+    "severity_fstec": "high",
+    "has_exploit": "unknown",
+    "validation_mode": "whitebox_vex_only",
+    "sources": [
+      "https://bdu.fstec.ru/vul/2026-00001",
+      "https://nvd.nist.gov/vuln/detail/CVE-2026-00001"
+    ],
+    "notes": "Минимальный шаблон для whitebox_vex_only правил с учётом бэкпортов Astra, РЕД ОС и Альт."
+  },
+  "safety": {
+    "non_destructive": true,
+    "allowed_methods": [
+      "GET",
+      "HEAD",
+      "OPTIONS"
+    ],
+    "max_requests": 1,
+    "forbid_body_payload": true,
+    "waf_bypass_forbidden": true,
+    "rate_limit_rps": 2.0
+  },
+  "external_probe": null,
+  "whitebox_vex": {
+    "package_name": "example-pkg",
+    "fixed_versions": [
+      "2.4.10"
+    ],
+    "backport_versions": {
+      "astra": [
+        "2.4.5-1+deb11u2astra1"
+      ],
+      "redos": [
+        "2.4.5-4.el9.redos"
+      ],
+      "altlinux": [
+        "2.4.5-alt3"
+      ]
+    },
+    "required_module": null,
+    "mitigating_controls": []
+  },
+  "retest_2mr": {
+    "closure_criteria": "Установлена исправленная версия пакета или подтверждённый бэкпорт ОС РФ.",
+    "recommended_remediation": "Обновить пакет example-pkg из доверенного репозитория ОС."
+  },
+  "fixtures": {
+    "vulnerable_whitebox": {
+      "package_name": "example-pkg",
+      "installed_version": "2.4.5-1+deb11u1",
+      "loaded_modules": [],
+      "active_controls": []
+    },
+    "patched_whitebox": {
+      "package_name": "example-pkg",
+      "installed_version": "2.4.5-1+deb11u2astra1",
+      "loaded_modules": [],
+      "active_controls": []
+    }
+  }
+}

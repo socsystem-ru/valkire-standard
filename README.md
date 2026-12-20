@@ -1,6 +1,7 @@
 # VALKIRE Standard v1 (`valkire.rule.v1` / `valkire.result.v1`)
 
-[![Standard](https://img.shields.io/badge/standard-valkire.rule.v1%20%7C%20v1.1.0-38bdf8)](#)
+[![CI: paired fixtures pass](https://github.com/socsystem-ru/valkire-standard/actions/workflows/validate-rules.yml/badge.svg)](https://github.com/socsystem-ru/valkire-standard/actions/workflows/validate-rules.yml)
+[![Standard](https://img.shields.io/badge/standard-valkire.rule.v1%20%7C%20v1.2.0-38bdf8)](#)
 [![Code License](https://img.shields.io/badge/code%20license-Apache%202.0-22c55e)](LICENSE)
 [![Spec License](https://img.shields.io/badge/spec%20license-CC%20BY%204.0-8b5cf6)](LICENSE-SPEC.md)
 [![BDU FSTEC](https://img.shields.io/badge/focus-BDU%20FSTEC%20%2B%20OpenVEX%20%2B%20CycloneDX-0d9488)](#)
@@ -11,6 +12,8 @@
 Не является нормативным документом или официальным стандартом ФСТЭК России; предназначена для машиночитаемой работы с открытыми карточками БДУ ФСТЭК, CVE/KEV, OpenVEX и CycloneDX VEX.
 
 > **Принцип стандарта:** правило `.valkire.json` читается инженером глазами за 30 секунд и архитектурно не может нанести ущерб промышленной инфраструктуре. В формате разрешены только безопасные методы (`GET`, `HEAD`, `OPTIONS`) и анализ версий/бэкпортов через White-box VEX.
+>
+> **Ни одно правило не принимается на слово** — каждое правило проходит схему, линтер и парные фикстуры в CI. Роли ИИ и человека: [AI_DISCLOSURE.md](AI_DISCLOSURE.md) · Руководство контрибьютора: [CONTRIBUTING.md](CONTRIBUTING.md)
 
 ## Быстрый старт (одной командой, Python 3.10+, 0 зависимостей)
 
@@ -22,7 +25,7 @@ git clone https://github.com/socsystem-ru/valkire-standard.git && cd valkire-sta
 
 Ожидаемый результат: `Проверено правил: 10 | PASS: 10 | FAIL: 0`.
 
-### Проверка VEX-конвертера и полный набор тестов (37 тестов)
+### Проверка VEX-конвертера и полный набор тестов (43 теста)
 
 ```bash
 python3 tools/valkire2vex.py --results examples/results/example.result.json --check-only

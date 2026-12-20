@@ -1,3 +1,15 @@
+## [1.2.0] - 2026-12-19
+
+### Added
+- `tools/version_utils.py` and `tools/test_version_utils.py`: isolated stdlib-only version comparison module with unit tests for Debian epoch, Astra Linux, RED OS, ALT Linux, and multi-branch LTS.
+- `examples/templates/minimal_whitebox.valkire.json` and `examples/templates/hybrid_safe_check.valkire.json`: ready-to-use validated rule templates.
+- `CONTRIBUTING.md`: contributor quickstart, PR checklist, and `backport_versions` guide.
+- `.github/actions/valkire-lint/action.yml`: reusable composite GitHub Action for rule validation.
+
+### Changed
+- `spec/valkire-rule-v1.schema.json`: added `$schema` and `$id`, enforced `safety` and `fixtures` in top-level `required`.
+- `tools/valkire_lint.py`: bumped `LINTER_VERSION` to `1.2.0` and delegated version parsing/comparison to `version_utils.py`.
+
 # История версий VALKIRE Standard
 
 ## [1.1.0] — 2026-12-17

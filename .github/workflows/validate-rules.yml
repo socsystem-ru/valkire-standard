@@ -26,6 +26,9 @@ jobs:
       - name: Validate example rules and execute paired fixtures
         run: python3 tools/valkire_lint.py examples/rules/*.valkire.json -v
 
+      - name: Validate rule templates and execute paired fixtures
+        run: python3 tools/valkire_lint.py examples/templates/*.valkire.json -v
+
       - name: End-to-end VALKIRE result -> OpenVEX & CycloneDX smoke check
         run: |
           python3 tools/valkire2vex.py --results examples/results/example.result.json --check-only

@@ -1,0 +1,13 @@
+name: "VALKIRE Rules Linter"
+description: "Validate valkire.rule.v1 JSON files and execute embedded fixtures using tools/valkire_lint.py."
+inputs:
+  rules-path:
+    description: "Path to a VALKIRE rule file or directory"
+    required: false
+    default: "examples/rules/"
+runs:
+  using: "composite"
+  steps:
+    - name: Run VALKIRE linter
+      shell: bash
+      run: python3 "${{ github.action_path }}/../../../tools/valkire_lint.py" "${{ inputs.rules-path }}"
