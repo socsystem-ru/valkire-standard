@@ -36,7 +36,8 @@
             "not_affected",
             "component_not_present",
             "blocked_by_control",
-            "manual_review"
+            "manual_review",
+            "insufficient_data"
           ]
         },
         "product_purl": {

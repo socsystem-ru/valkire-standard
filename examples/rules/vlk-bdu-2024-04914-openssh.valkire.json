@@ -62,7 +62,8 @@
     "required_module": null,
     "mitigating_controls": [
       "login_grace_time_zero"
-    ]
+    ],
+    "version_scheme": "dpkg"
   },
   "retest_2mr": {
     "closure_criteria": "Установлен пакет openssh >= 9.8p1 или подтверждённый бэкпорт Astra Linux SE 1.8 (1:9.6p1-2~deb10u1astra8se5) / Debian (1:9.2p1-2+deb12u3), либо выставлено LoginGraceTime=0.",

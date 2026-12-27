@@ -1,0 +1,163 @@
+{
+  "schema_version": "1.3.1",
+  "description": "Language-independent EVR conformance vectors for VALKIRE Standard v1.3.1",
+  "compare_vectors": [
+    {
+      "a": "34.0.1847.116",
+      "b": "34.0.1847.116-1",
+      "scheme": "dpkg",
+      "expected": -1
+    },
+    {
+      "a": "3.1.2-2.1",
+      "b": "3.1.2-3",
+      "scheme": "dpkg",
+      "expected": -1
+    },
+    {
+      "a": "1.0.1e-3ubuntu1",
+      "b": "1.0.1f-1ubuntu2.7",
+      "scheme": "dpkg",
+      "expected": -1
+    },
+    {
+      "a": "1.0~rc1",
+      "b": "1.0",
+      "scheme": "dpkg",
+      "expected": -1
+    },
+    {
+      "a": "1:9.6p1-2~deb10u1astra8se5",
+      "b": "1:9.6p1-2~deb10u1astra8se6",
+      "scheme": "dpkg",
+      "expected": -1
+    },
+    {
+      "a": "1.0a",
+      "b": "1.0.",
+      "scheme": "dpkg",
+      "expected": -1
+    },
+    {
+      "a": "1.0+",
+      "b": "1.0.",
+      "scheme": "dpkg",
+      "expected": -1
+    },
+    {
+      "a": "1.0",
+      "b": "1.0-0",
+      "scheme": "dpkg",
+      "expected": 0
+    },
+    {
+      "a": "0:1.0",
+      "b": "1.0",
+      "scheme": "dpkg",
+      "expected": 0
+    },
+    {
+      "a": "8.7p1-38.el9_4.1.redos",
+      "b": "8.7p1-38.el9_4.2.redos",
+      "scheme": "rpm",
+      "expected": -1
+    },
+    {
+      "a": "5.44-alt2",
+      "b": "5.44-alt3",
+      "scheme": "rpm",
+      "expected": -1
+    },
+    {
+      "a": "1.0~beta1-1",
+      "b": "1.0-1",
+      "scheme": "rpm",
+      "expected": -1
+    },
+    {
+      "a": "1.0-1",
+      "b": "1.0^20260101-1",
+      "scheme": "rpm",
+      "expected": -1
+    },
+    {
+      "a": "2.5-beta1",
+      "b": "2.5",
+      "scheme": "generic",
+      "expected": -1
+    },
+    {
+      "a": "1.0.1e",
+      "b": "1.0.1f",
+      "scheme": "generic",
+      "expected": -1
+    },
+    {
+      "a": "2.5.4",
+      "b": "2.5.4:",
+      "scheme": "generic",
+      "expected": 0
+    },
+    {
+      "a": "4.25",
+      "b": "4.25.",
+      "scheme": "generic",
+      "expected": 0
+    }
+  ],
+  "evaluation_vectors": [
+    {
+      "installed": "2.4.60-2",
+      "fixed": [
+        "2.4.60-1",
+        "2.4.60-3"
+      ],
+      "expected_status": "VULNERABLE"
+    },
+    {
+      "installed": "2.4.60-2",
+      "fixed": [
+        "2.4.60-3",
+        "2.4.60-1"
+      ],
+      "expected_status": "VULNERABLE"
+    },
+    {
+      "installed": "2.4.61",
+      "fixed": [
+        "2.4.60",
+        "2.4.62"
+      ],
+      "expected_status": "VULNERABLE"
+    },
+    {
+      "installed": "2.4.62",
+      "fixed": [
+        "2.4.60",
+        "2.4.62"
+      ],
+      "expected_status": "PATCHED"
+    },
+    {
+      "installed": "",
+      "fixed": [
+        "1.0.0"
+      ],
+      "expected_status": "INSUFFICIENT_DATA"
+    },
+    {
+      "installed": "publication",
+      "fixed": [
+        "publication"
+      ],
+      "expected_status": "INSUFFICIENT_DATA"
+    },
+    {
+      "installed": "cce2dbdf1234567890abcdef1234567890abcdef",
+      "fixed": [
+        "f78bb4901234567890abcdef1234567890abcdef"
+      ],
+      "expected_status": "INSUFFICIENT_DATA"
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 # VALKIRE Standard v1 (`valkire.rule.v1` / `valkire.result.v1`)
 
 [![CI: paired fixtures pass](https://github.com/socsystem-ru/valkire-standard/actions/workflows/validate-rules.yml/badge.svg)](https://github.com/socsystem-ru/valkire-standard/actions/workflows/validate-rules.yml)
-[![Standard](https://img.shields.io/badge/standard-valkire.rule.v1%20%7C%20v1.2.0-38bdf8)](#)
+[![Standard](https://img.shields.io/badge/standard-valkire.rule.v1%20%7C%20v1.3.1-a855f7)](#)
 [![Code License](https://img.shields.io/badge/code%20license-Apache%202.0-22c55e)](LICENSE)
 [![Spec License](https://img.shields.io/badge/spec%20license-CC%20BY%204.0-8b5cf6)](LICENSE-SPEC.md)
 [![BDU FSTEC](https://img.shields.io/badge/focus-BDU%20FSTEC%20%2B%20OpenVEX%20%2B%20CycloneDX-0d9488)](#)
@@ -11,7 +11,7 @@
 
 Не является нормативным документом или официальным стандартом ФСТЭК России; предназначена для машиночитаемой работы с открытыми карточками БДУ ФСТЭК, CVE/KEV, OpenVEX и CycloneDX VEX.
 
-> **Принцип стандарта:** правило `.valkire.json` читается инженером глазами за 30 секунд и архитектурно не может нанести ущерб промышленной инфраструктуре. В формате разрешены только безопасные методы (`GET`, `HEAD`, `OPTIONS`) и анализ версий/бэкпортов через White-box VEX.
+> **Принцип стандарта:** правило `.valkire.json` читается инженером глазами за 30 секунд и жёстко ограничено контрактом безопасности: только read-only методы (GET/HEAD/OPTIONS), запрет body payload и WAF-bypass, лимиты запросов. В формате разрешены только безопасные методы (`GET`, `HEAD`, `OPTIONS`) и анализ версий/бэкпортов через White-box VEX.
 >
 > **Ни одно правило не принимается на слово** — каждое правило проходит схему, линтер и парные фикстуры в CI. Роли ИИ и человека: [AI_DISCLOSURE.md](AI_DISCLOSURE.md) · Руководство контрибьютора: [CONTRIBUTING.md](CONTRIBUTING.md)
 
@@ -64,7 +64,7 @@ python3 -m unittest discover -s tools -p "test_*.py" -v
 - `tools/valkire2vex.py` — эталонный валидатор и конвертер `valkire.result.v1` → OpenVEX v0.2.0 / CycloneDX 1.5 VEX (Python 3.10+, только stdlib).
 - `tools/test_valkire_lint.py` и `tools/test_valkire2vex.py` — 37 unit-, негативных, мутационных и CLI-тестов.
 - `docs/INTEROPERABILITY.md` — спецификация совместимости с OpenVEX v0.2.0 и CycloneDX 1.5 VEX (Раздел 10).
-- `VALKIRE_Standard_v1_0.pdf` — официальное PDF-издание спецификации `VALKIRE-STD-001` (редакция `1.1.0`, 7 страниц).
+- `VALKIRE_Standard_v1_0.pdf` — официальное PDF-издание спецификации `VALKIRE-STD-001` (редакция `1.3.1`, 8 страниц).
 - `.github/workflows/validate-rules.yml` — автоматическая CI-проверка всех Pull Request.
 
 ## Открытый стандарт и коммерческая платформа `SOCSystem · VALKIRE`
@@ -80,12 +80,12 @@ python3 -m unittest discover -s tools -p "test_*.py" -v
 
 - Код утилит (`tools/`) и примеры правил (`examples/`): **[Apache License 2.0](LICENSE)**.
 - Текст спецификации и JSON Schema (`spec/`, `docs/`): **[CC BY 4.0](LICENSE-SPEC.md)**.
-- Наименования **SOCSystem**, **VALKIRE** и **VALKIRE Verified RulePack** защищены политикой товарных знаков — см. [TRADEMARKS.md](TRADEMARKS.md).
+- Наименования **SOCSystem**, **VALKIRE** и **VALKIRE Verified RulePack** защищены политикой товарных знаков SOCSystem.
 
 ## Официальный сайт, лицензирование и коммерческие модули
 
 - **Официальная страница стандарта:** [https://socsystem.ru/standard.html](https://socsystem.ru/standard.html)
 - **Спецификация (`SPEC` / документация):** [CC BY 4.0](LICENSE-SPEC.md) — свободная реализация с обязательным указанием авторства `SOCSystem / VALKIRE`.
-- **Утилиты (`valkire_lint.py`, `valkire2vex.py`) и примеры правил:** [Apache License 2.0](LICENSE) (см. также [NOTICE](NOTICE) и [TRADEMARKS.md](TRADEMARKS.md)).
-- **Коммерческая платформа SOCSystem (VALKIRE Engine, Time Machine, база правил БДУ ФСТЭК):** распространяется по отдельной коммерческой EULA — подробности в [COMMERCIAL_EULA_SUMMARY.md](COMMERCIAL_EULA_SUMMARY.md).
+- **Утилиты (`valkire_lint.py`, `valkire2vex.py`) и примеры правил:** [Apache License 2.0](LICENSE).
+- **Коммерческая платформа SOCSystem (VALKIRE Engine, Time Machine, база правил БДУ ФСТЭК):** распространяется по отдельной коммерческой лицензии (подробности: `info@socsystem.ru`).
 - **Цитирование в статьях и отчётах:** см. [CITATION.cff](CITATION.cff).

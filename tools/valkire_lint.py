@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
-LINTER_VERSION = "1.2.0"
+LINTER_VERSION = "1.3.1"
 
 ALLOWED_METHODS = {"GET", "HEAD", "OPTIONS"}
 ALLOWED_MODES = {
@@ -29,17 +29,25 @@ BDU_RE = re.compile(r"^BDU:\d{4}-\d{4,6}$")
 FORBIDDEN_PATH_TOKENS = ("..", ";", "|", "`", "$(", "${", "<script", "'", "\"")
 TRUTHY_FLAGS = {"true", "1", "yes", "enabled", "on"}
 try:
-    from version_utils import (
+    from .version_utils import (
         DISTRO_TOKENS,
+        VALID_SCHEMES,
+        compare_evr as _compare_evr,
         compare_num_tuples as _compare_num_tuples,
+        evaluate_version_status as _evaluate_version_status,
         has_distro_tag as _has_distro_tag,
+        is_valid_package_version as _is_valid_package_version,
         parse_version_core as _parse_version_core,
     )
 except ImportError:
-    from tools.version_utils import (
+    from version_utils import (
         DISTRO_TOKENS,
+        VALID_SCHEMES,
+        compare_evr as _compare_evr,
         compare_num_tuples as _compare_num_tuples,
+        evaluate_version_status as _evaluate_version_status,
         has_distro_tag as _has_distro_tag,
+        is_valid_package_version as _is_valid_package_version,
         parse_version_core as _parse_version_core,
     )
 
@@ -100,26 +108,30 @@ def evaluate_external_probe(probe: dict[str, Any], fixture: dict[str, Any]) -> t
     return len(reasons) == 0, reasons
 
 
-def evaluate_whitebox_vex(vex: dict[str, Any], fixture: dict[str, Any]) -> tuple[bool, list[str]]:
+def evaluate_whitebox_vex_status(vex: dict[str, Any], fixture: dict[str, Any]) -> tuple[str, list[str]]:
     """Execute whitebox_vex rules against a single ValkireWhiteboxFixture.
 
-    Returns (is_vulnerable, decision_reasons).
+    Returns (status, decision_reasons) where status is one of:
+      - 'VULNERABLE'
+      - 'PATCHED'
+      - 'NOT_APPLICABLE'
+      - 'INSUFFICIENT_DATA'
     """
-    reasons: list[str] = []
-
     if not isinstance(fixture, dict):
-        return False, ["whitebox-фикстура должна быть JSON-объектом"]
+        return "INSUFFICIENT_DATA", ["whitebox-фикстура должна быть JSON-объектом"]
 
     vex_pkg = str(vex.get("package_name", "")).strip().lower()
     fix_pkg = str(fixture.get("package_name", "")).strip().lower()
-    if not fix_pkg or fix_pkg != vex_pkg:
-        return False, [f"package_name='{fixture.get('package_name')}' не совпадает с '{vex.get('package_name')}'"]
+    if not fix_pkg:
+        return "INSUFFICIENT_DATA", ["отсутствует package_name в whitebox-фикстуре"]
+    if fix_pkg != vex_pkg:
+        return "NOT_APPLICABLE", [f"package_name='{fixture.get('package_name')}' не совпадает с '{vex.get('package_name')}'"]
 
     req_mod = vex.get("required_module")
     if req_mod:
         enabled_mods = {str(m).strip().lower() for m in (fixture.get("enabled_modules") or [])}
         if str(req_mod).strip().lower() not in enabled_mods:
-            return False, [f"требуемый модуль '{req_mod}' не включён в enabled_modules"]
+            return "MITIGATED", [f"требуемый модуль '{req_mod}' не включён в enabled_modules"]
 
     config_flags = fixture.get("config_flags") or {}
     if isinstance(config_flags, dict):
@@ -127,74 +139,26 @@ def evaluate_whitebox_vex(vex: dict[str, Any], fixture: dict[str, Any]) -> tuple
         for ctrl in vex.get("mitigating_controls") or []:
             ctrl_key = str(ctrl).strip().lower()
             if flags_lc.get(ctrl_key) in TRUTHY_FLAGS:
-                return False, [f"активна компенсирующая мера '{ctrl}'"]
+                return "PATCHED", [f"активна компенсирующая мера '{ctrl}'"]
 
     installed_raw = str(fixture.get("installed_version", "")).strip()
     if not installed_raw:
-        return False, ["отсутствует installed_version в whitebox-фикстуре"]
+        return "INSUFFICIENT_DATA", ["отсутствует installed_version в whitebox-фикстуре"]
 
-    # 1. Check backport_versions (exact match or matching distro tag >= backport)
-    backports_map = vex.get("backport_versions") or {}
-    all_backports: list[str] = []
-    if isinstance(backports_map, dict):
-        for bp_list in backports_map.values():
-            if isinstance(bp_list, list):
-                all_backports.extend(str(v).strip() for v in bp_list if str(v).strip())
+    status, reason = _evaluate_version_status(
+        installed_raw,
+        vex.get("fixed_versions") or [],
+        vex.get("backport_versions") or {},
+        version_scheme=vex.get("version_scheme"),
+        distro=fixture.get("distro") or fixture.get("os"),
+    )
+    return status, [reason]
 
-    if installed_raw in all_backports:
-        return False, [f"версия '{installed_raw}' совпадает с исправленным бэкпортом"]
 
-    # 2. Check fixed_versions (exact match)
-    fixed_versions = [str(v).strip() for v in (vex.get("fixed_versions") or []) if str(v).strip()]
-    if installed_raw in fixed_versions:
-        return False, [f"версия '{installed_raw}' входит в fixed_versions"]
-
-    # 3. Semantic / branch-aware comparison against fixed_versions
-    inst_ep, inst_nums, _ = _parse_version_core(installed_raw)
-    if inst_nums and fixed_versions:
-        parsed_fixed = [_parse_version_core(v) for v in fixed_versions]
-        valid_fixed = [(ep, nums, raw) for ep, nums, raw in parsed_fixed if nums]
-
-        # If installed version has a distro tag/epoch that is NOT in backports,
-        # avoid falsely treating epoch 1:9.2p1 as >= upstream 9.8p1.
-        if _has_distro_tag(installed_raw) and inst_ep > 0:
-            upstream_candidates = [(ep, nums, raw) for ep, nums, raw in valid_fixed if ep == inst_ep]
-        else:
-            upstream_candidates = valid_fixed
-
-        if upstream_candidates:
-            # First look for a fixed version in the same (major, minor) branch
-            same_branch = [
-                (ep, nums, raw)
-                for ep, nums, raw in upstream_candidates
-                if len(inst_nums) >= 2 and len(nums) >= 2 and inst_nums[:2] == nums[:2]
-            ]
-            if same_branch:
-                # In the same branch, installed must be >= minimum fixed version in that branch
-                branch_target = min(same_branch, key=lambda x: x[1])
-                if _compare_num_tuples(inst_nums, branch_target[1]) >= 0:
-                    return False, [
-                        f"версия '{installed_raw}' >= исправленной версии ветки '{branch_target[2]}'"
-                    ]
-                reasons.append(
-                    f"версия '{installed_raw}' < исправленной версии ветки '{branch_target[2]}'"
-                )
-                return True, reasons
-
-            # Otherwise (e.g. multi-branch LTS + weekly like ['2.426.3', '2.442'] and installed '2.441'),
-            # version is patched only if it is >= the highest fixed version.
-            max_fixed = max(upstream_candidates, key=lambda x: x[1])
-            if _compare_num_tuples(inst_nums, max_fixed[1]) >= 0:
-                return False, [
-                    f"версия '{installed_raw}' >= максимальной исправленной версии '{max_fixed[2]}'"
-                ]
-            reasons.append(
-                f"версия '{installed_raw}' < исправленной версии '{max_fixed[2]}'"
-            )
-            return True, reasons
-
-    reasons.append(f"версия '{installed_raw}' не найдена среди fixed_versions/backport_versions")
-    return True, reasons
+def evaluate_whitebox_vex(vex: dict[str, Any], fixture: dict[str, Any]) -> tuple[bool, list[str]]:
+    """Backward-compatible boolean wrapper: returns (status == 'VULNERABLE', reasons)."""
+    status, reasons = evaluate_whitebox_vex_status(vex, fixture)
+    return (status == "VULNERABLE"), reasons
 
 
 def _lint_safety(safety: Any) -> list[str]:
@@ -368,6 +332,28 @@ def lint_rule(path: Path) -> tuple[list[str], list[str]]:
             if not vex.get("fixed_versions") and not vex.get("backport_versions"):
                 errors.append("whitebox_vex должен задавать fixed_versions или backport_versions")
 
+            v_scheme = vex.get("version_scheme")
+            if v_scheme is not None and str(v_scheme).strip().lower() not in VALID_SCHEMES:
+                errors.append(
+                    f"whitebox_vex.version_scheme='{v_scheme}' недопустим (допустимо: {list(VALID_SCHEMES)})"
+                )
+
+            for fv in vex.get("fixed_versions") or []:
+                ok_fv, err_fv = _is_valid_package_version(str(fv))
+                if not ok_fv:
+                    errors.append(f"[E_VERSION_FORMAT] whitebox_vex.fixed_versions содержит невалидную версию: {err_fv}")
+
+            bp_map = vex.get("backport_versions") or {}
+            if isinstance(bp_map, dict):
+                for bp_distro, bp_list in bp_map.items():
+                    if isinstance(bp_list, list):
+                        for bv in bp_list:
+                            ok_bv, err_bv = _is_valid_package_version(str(bv))
+                            if not ok_bv:
+                                errors.append(
+                                    f"[E_VERSION_FORMAT] whitebox_vex.backport_versions['{bp_distro}'] содержит невалидную версию: {err_bv}"
+                                )
+
             vuln_wb = fixtures.get("vulnerable_whitebox")
             patch_wb = fixtures.get("patched_whitebox")
             if not vuln_wb or not patch_wb:
@@ -375,10 +361,10 @@ def lint_rule(path: Path) -> tuple[list[str], list[str]]:
                     "Для whitebox_vex обязательны фикстуры vulnerable_whitebox и patched_whitebox"
                 )
             else:
-                v_vuln, v_reasons = evaluate_whitebox_vex(vex, vuln_wb)
-                if not v_vuln:
+                v_status, v_reasons = evaluate_whitebox_vex_status(vex, vuln_wb)
+                if v_status != "VULNERABLE":
                     errors.append(
-                        "Исполнение фикстуры vulnerable_whitebox не подтвердило уязвимость: "
+                        f"Исполнение фикстуры vulnerable_whitebox не подтвердило уязвимость ({v_status}): "
                         + "; ".join(v_reasons)
                     )
                 else:
@@ -388,15 +374,20 @@ def lint_rule(path: Path) -> tuple[list[str], list[str]]:
                         + ")"
                     )
 
-                p_vuln, p_reasons = evaluate_whitebox_vex(vex, patch_wb)
-                if p_vuln:
+                p_status, p_reasons = evaluate_whitebox_vex_status(vex, patch_wb)
+                if p_status == "VULNERABLE":
                     errors.append(
                         "Исполнение фикстуры patched_whitebox дало ложное срабатывание (false positive): "
                         + "; ".join(p_reasons)
                     )
+                elif p_status not in ("PATCHED", "MITIGATED"):
+                    errors.append(
+                        f"Исполнение фикстуры patched_whitebox не подтвердило исправление ({p_status}): "
+                        + "; ".join(p_reasons)
+                    )
                 else:
                     trace.append(
-                        "whitebox/patched_whitebox -> PATCHED ("
+                        f"whitebox/patched_whitebox -> {p_status} ("
                         + "; ".join(p_reasons)
                         + ")"
                     )

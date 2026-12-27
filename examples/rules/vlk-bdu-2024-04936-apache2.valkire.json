@@ -79,7 +79,8 @@
     "required_module": "mod_rewrite",
     "mitigating_controls": [
       "mod_rewrite_disabled"
-    ]
+    ],
+    "version_scheme": "generic"
   },
   "retest_2mr": {
     "closure_criteria": "Установлен Apache HTTP Server >= 2.4.60 или подтверждённый бэкпорт Astra Linux SE / Альт 10 / Debian, либо модуль mod_rewrite отключён.",

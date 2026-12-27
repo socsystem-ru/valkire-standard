@@ -1,7 +1,7 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.5",
-  "serialNumber": "urn:uuid:3d916853-fc28-5311-b116-8cbc6257fae7",
+  "serialNumber": "urn:uuid:147b77d7-376e-55ca-b2c0-43fa4122a84e",
   "version": 1,
   "metadata": {
     "timestamp": "2026-12-17T06:30:00Z",
@@ -9,7 +9,7 @@
       {
         "vendor": "SOCSystem",
         "name": "valkire2vex",
-        "version": "1.2.1"
+        "version": "1.3.1"
       }
     ]
   },
@@ -21,7 +21,7 @@
       },
       "analysis": {
         "state": "resolved",
-        "detail": "valkire_rule=VLK-BDU-2024-04914 | verdict=fixed_by_backport | installed_version=1:9.2p1-2+deb12u3 | evidence_sha3_256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "detail": "valkire_rule=VLK-BDU-2024-04914 | verdict=fixed_by_backport | installed_version=1:9.2p1-2+deb12u3 | evidence_sha3_256=8f2f035de1c6344c7a177e809f03b3b815a78e60eab95ec9394f90dac59bca22",
         "firstIssued": "2026-12-17T06:00:00Z",
         "lastUpdated": "2026-12-17T06:00:00Z"
       },

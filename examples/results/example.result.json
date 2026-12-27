@@ -8,7 +8,7 @@
       "target": "ssh://10.0.1.5:22",
       "mode": "whitebox_vex_only",
       "installed_version": "1:9.2p1-2+deb12u3",
-      "evidence_sha3_256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "evidence_sha3_256": "8f2f035de1c6344c7a177e809f03b3b815a78e60eab95ec9394f90dac59bca22",
       "fixtures_ok": true,
       "checked_at": "2026-12-17T06:00:00Z"
     }

@@ -23,10 +23,10 @@
     "has_exploit": "unknown",
     "validation_mode": "safe_check_and_vex",
     "sources": [
-      "https://bdu.fstec.ru/vul/2026-00001",
-      "https://nvd.nist.gov/vuln/detail/CVE-2026-00001"
+      "https://bdu.fstec.ru/vul/2026-00002",
+      "https://nvd.nist.gov/vuln/detail/CVE-2026-00002"
     ],
-    "notes": "Минимальный шаблон для whitebox_vex_only правил с учётом бэкпортов Astra, РЕД ОС и Альт."
+    "notes": "Гибридный шаблон для правил safe_check_and_vex: безопасный read-only HTTP-зонд в сочетании с проверкой бэкпортов Astra Linux SE, РЕД ОС и Альт."
   },
   "safety": {
     "non_destructive": true,

@@ -1,3 +1,25 @@
+## [1.3.1] — 2026-12-27
+
+### Added
+- **T1 (Single source of truth):** Unified version status evaluation in `tools/version_utils.py` (`evaluate_version_status`, `is_version_patched`, `is_fixed`), invoked directly by `tools/valkire_lint.py` (`LINTER_VERSION = "1.3.1"`). Fail-closed same-branch maximum selection guarantees identical verdicts across linter and library and full order invariance.
+- **T2 (Permutation invariance test):** Property-based test `test_fixed_versions_order_invariance` in `tools/test_evr_comparator.py` covering all permutations (or 20 seeded random permutations with `seed=42`) across canonical rules and `conformance/evr_vectors.json`.
+- **T3 (Strict version format validation):** `is_valid_package_version` now rejects UUIDs, 40-hex Git SHAs, empty strings, and non-digit words (`publication`, etc.); linter emits explicit `[E_VERSION_FORMAT]` diagnostic code. Verified against `corpus-sample-100.zip` (96 PASS / 4 FAIL).
+- **T4 (`insufficient_data` outcome):** Added `insufficient_data` to `spec/valkire-result-v1.schema.json` and `tools/valkire2vex.py` (`CONVERTER_VERSION = "1.3.1"`), mapped to `under_investigation` (OpenVEX) and `in_triage` (CycloneDX) — never `fixed`/`not_affected`.
+- **T5 (CI & clean-env hygiene):** Added `.gitignore` (excluding `.pytest_cache/`, `__pycache__/`, `*.pyc`); all tests pass under both stdlib `unittest` and `pytest` with zero external dependencies.
+- **T6 (Release hygiene):** Preserved `rule_sha3_256` in OpenVEX `status_notes` and CycloneDX `analysis.detail`, regenerated `examples/results/example.openvex.json` and `example.cdx.json` with valid SHA3-256 hashes, kept `CITATION.cff` at `cff-version: 1.2.0` (`version: "1.3.1"`), and removed 4 broken local links in `README.md`.
+
+## [1.3.0] — 2026-12-24
+
+> Внутренняя редакция: на GitHub релиз не создавался, публично включена в v1.3.1.
+
+### Added
+- Explicit EVR version comparison in `tools/version_utils.py` and `tools/valkire_lint.py` (`LINTER_VERSION = "1.3.0"`):
+  - `dpkg`: Debian Policy §5.6.12 (Astra Linux, Debian, Ubuntu), including `~` pre-release and epoch semantics.
+  - `rpm`: `rpmvercmp` (RED OS, ALT Linux, ROSA, EL), including `~` and `^` semantics.
+  - `generic`: pre-release (`-alpha`, `-beta`, `-rc`) and letter-aware (`1.0.1e` < `1.0.1f`) comparison.
+- Optional `whitebox_vex.version_scheme` (`"dpkg" | "rpm" | "generic"`) in `spec/valkire-rule-v1.schema.json` (100% backward-compatible with v1.0–v1.2 rules).
+- Golden test vectors in `tools/test_evr_comparator.py` with automated cross-check against system `dpkg --compare-versions`.
+
 ## [1.2.0] - 2026-12-19
 
 ### Added
@@ -24,6 +46,8 @@
 
 ## [1.0.3] — 2026-12-16
 
+> Релиз на GitHub не создавался; изменения включены в публичный релиз v1.1.0.
+
 ### Исправлено и усилено
 - **Исполнение парных фикстур в линтере (`tools/valkire_lint.py` v1.1.0):** консольный линтер исполняет `external_probe` (включая `required_body_regex`) на `vulnerable_external` / `patched_external` и `whitebox_vex` на `vulnerable_whitebox` / `patched_whitebox`, отклоняя ложные срабатывания (false positive).
 - **Устранены ложные срабатывания в эталонных правилах:** добавлено поле `required_body_regex` в `ValkireExternalProbe`; правило Confluence (`BDU:2023-06364`) переведено на точный диапазон уязвимых версий (устранён false positive на `8.5.3+` и `8.6.0+`); в правиле FortiOS (`BDU:2024-01125`) убран неверсионированный паттерн `xxxxxxxx-xxxxx` (устранён false positive на `7.4.4+`); усилены границы regex в правилах Jenkins и 1С-Битрикс.
@@ -36,6 +60,11 @@
 ### Добавлено
 - Опубликовано официальное PDF-издание стандарта `VALKIRE_Standard_v1_0.pdf` (6 стр.).
 - Исправлен `CITATION.cff` (CFF 1.2.0) и зафиксирован постоянный архив на CERN / Zenodo: DOI `10.5281/zenodo.25276660`.
+
+## [1.0.1] — 2026-12-16
+
+### Добавлено
+- Официальное PDF-издание спецификации (`VALKIRE_Standard_v1_0.pdf`, VALKIRE-STD-001) и метаданные цитирования (`CITATION.cff`).
 
 ## [1.0.0] — 2026-12-12
 

@@ -46,3 +46,15 @@ jobs:
             -o /tmp/smoke.cdx.json
           diff -u examples/results/example.openvex.json /tmp/smoke.openvex.json
           diff -u examples/results/example.cdx.json /tmp/smoke.cdx.json
+
+      - name: Validate rules and templates against JSON Schema (CI-only)
+        run: |
+          python3 -m pip install --quiet jsonschema
+          python3 - <<'PY'
+          import json, pathlib, jsonschema
+          schema = json.loads(pathlib.Path("spec/valkire-rule-v1.schema.json").read_text(encoding="utf-8"))
+          for folder in ("examples/rules", "examples/templates"):
+              for p in sorted(pathlib.Path(folder).glob("*.valkire.json")):
+                  jsonschema.validate(json.loads(p.read_text(encoding="utf-8")), schema)
+          print("JSON Schema validation PASS (10 rules + 2 templates)")
+          PY

@@ -447,6 +447,15 @@
           },
           "title": "Mitigating Controls",
           "type": "array"
+        },
+        "version_scheme": {
+          "type": "string",
+          "enum": [
+            "dpkg",
+            "rpm",
+            "generic"
+          ],
+          "description": "Explicit EVR version comparison scheme (Debian Policy §5.6.12 dpkg, rpmvercmp with ~/^, or generic pre-release/letter-aware). Optional; auto-detected when omitted."
         }
       },
       "required": [

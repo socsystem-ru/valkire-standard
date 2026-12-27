@@ -17,7 +17,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-CONVERTER_VERSION = "1.2.1"
+CONVERTER_VERSION = "1.3.1"
 OPENVEX_CONTEXT = "https://openvex.dev/ns/v0.2.0"
 UUID_NAMESPACE = uuid.UUID("6ba7b811-9dad-11d1-80b4-00c04fd430c8")  # NAMESPACE_URL
 
@@ -60,6 +60,12 @@ VERDICT_MAP: dict[str, tuple[str, str | None, str, str | None]] = {
         "protected_by_mitigating_control",
     ),
     "manual_review": (
+        "under_investigation",
+        None,
+        "in_triage",
+        None,
+    ),
+    "insufficient_data": (
         "under_investigation",
         None,
         "in_triage",
@@ -236,6 +242,8 @@ def to_openvex(
         notes = [f"valkire_rule={r['rule_id']}", f"verdict={r['verdict']}"]
         if r.get("preconditions"):
             notes.append("preconditions=" + "; ".join(r["preconditions"]))
+        if r.get("rule_sha3_256"):
+            notes.append("rule_sha3_256=" + r["rule_sha3_256"])
         if r.get("installed_version"):
             notes.append("installed_version=" + str(r["installed_version"]))
         if r.get("evidence_sha3_256"):
@@ -292,6 +300,8 @@ def to_cdx(
         _, _, state, just = _resolve_mapping(r["verdict"], backport_as)
 
         detail_parts = [f"valkire_rule={r['rule_id']}", f"verdict={r['verdict']}"]
+        if r.get("rule_sha3_256"):
+            detail_parts.append(f"rule_sha3_256={r['rule_sha3_256']}")
         if r.get("installed_version"):
             detail_parts.append(f"installed_version={r['installed_version']}")
         if r.get("controls"):

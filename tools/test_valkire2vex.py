@@ -344,6 +344,22 @@ class TestValkire2VexCLI(unittest.TestCase):
             self.assertEqual(p_bad.returncode, 1)
             self.assertIn("ERROR:", p_bad.stderr)
 
+    def test_insufficient_data_and_rule_sha3_256(self) -> None:
+        rule_hash = "b" * 64
+        r = _base_result("insufficient_data", rule_sha3_256=rule_hash)
+        rules = {"VLK-BDU-2024-04914": _sample_rule()}
+        ovx = v2v.to_openvex([r], rules, "socsystem", ts="2026-12-24T12:00:00Z")
+        stmt = ovx["statements"][0]
+        self.assertEqual(stmt["status"], "under_investigation")
+        self.assertNotEqual(stmt["status"], "fixed")
+        self.assertIn(f"rule_sha3_256={rule_hash}", stmt["status_notes"])
+
+        cdx = v2v.to_cdx([r], rules, ts="2026-12-24T12:00:00Z")
+        analysis = cdx["vulnerabilities"][0]["analysis"]
+        self.assertEqual(analysis["state"], "in_triage")
+        self.assertNotEqual(analysis["state"], "resolved")
+        self.assertIn(f"rule_sha3_256={rule_hash}", analysis["detail"])
+
 
 if __name__ == "__main__":
     unittest.main()

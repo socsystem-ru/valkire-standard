@@ -66,7 +66,8 @@
     "required_module": null,
     "mitigating_controls": [
       "cms_aead_parsing_disabled"
-    ]
+    ],
+    "version_scheme": "dpkg"
   },
   "retest_2mr": {
     "closure_criteria": "Установлен OpenSSL >= 3.0.19 / 3.3.6 / 3.4.4 / 3.5.5 / 3.6.1 или подтверждённый бэкпорт Astra Linux SE 1.8 / РЕД ОС 8 / Debian.",
